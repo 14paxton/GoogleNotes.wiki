@@ -154,3 +154,8 @@ Replace the following values:
 ```
 
 > USER_EMAIL: the email address for the user
+
+- Authenticate with file
+```bash
+gcloud auth login --cred-file=/Users/bp/gcp/dialogflowkeyfile;              
+```
