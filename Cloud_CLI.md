@@ -155,7 +155,7 @@ Replace the following values:
 
 > USER_EMAIL: the email address for the user
 
-- Authenticate with file
+> [Auth with Service Account File](https://cloud.google.com/sdk/docs/authorizing#authorize_with_a_service_account)
 ```bash
 gcloud auth login --cred-file=/Users/bp/gcp/dialogflowkeyfile;              
 ```
