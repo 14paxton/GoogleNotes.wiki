@@ -1,4 +1,7 @@
-# Commands
+# [CLI](https://cloud.google.com/sdk/gcloud)
+# [CheatSheet](https://cloud.google.com/sdk/docs/cheatsheet)
+# [Properties](https://cloud.google.com/sdk/docs/properties)
+# [Script Commands](https://cloud.google.com/sdk/docs/scripting-gcloud)
 ```gcloud init```
 
 If you called gcloud auth login, this stores credentials in your user directory on your computer. You may want to delete these credentials by calling:
@@ -24,3 +27,5 @@ The ```GOOGLE_APPLICATION_CREDENTIALS``` environment variable must not be set in
 gcloud auth application-default login
 gcloud auth application-default set-quota-project PROJECT_ID
 ```
+
+## [Authenticating](https://cloud.google.com/code/docs/vscode/client-libraries#setting_up_authentication)
