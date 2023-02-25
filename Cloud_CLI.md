@@ -31,10 +31,57 @@ gcloud auth application-default set-quota-project PROJECT_ID
 
 ## [Authenticating](https://cloud.google.com/code/docs/vscode/client-libraries#setting_up_authentication)
 
-## Service Account
+## [Service Account](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#iam-service-account-keys-create-gcloud)
 To open a terminal, click Terminal > New Terminal.
 
 Create a service account to authenticate your API requests:
+
+Execute the [gcloud iam service-accounts keys create](https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/keys/create) command to create service account keys.
+
+Replace the following values:
+
+KEY_FILE: The path to a new output file for the private key—for example, ~/sa-private-key.json.
+SA_NAME: The name of the service account to create a key for.
+PROJECT_ID: Your Google Cloud project ID.
+
+```
+gcloud iam service-accounts keys create KEY_FILE \
+    --iam-account=SA_NAME@PROJECT_ID.iam.gserviceaccount.com
+```
+
+Output:
+
+```
+created key [e44da1202f82f8f4bdd9d92bc412d1d8a837fa83] of type [json] as
+[/usr/home/username/KEY_FILE] for
+[SA_NAME@PROJECT_ID.iam.gserviceaccount.com]
+```
+
+> The service account key file is now downloaded to your machine. After you download the key file, you cannot download it again.
+
+> The downloaded key has the following format, where PRIVATE_KEY is the private portion of the public/private key pair:
+
+```
+{
+  "type": "service_account",
+  "project_id": "PROJECT_ID",
+  "private_key_id": "KEY_ID",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nPRIVATE_KEY\n-----END PRIVATE KEY-----\n",
+  "client_email": "SERVICE_ACCOUNT_EMAIL",
+  "client_id": "CLIENT_ID",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://accounts.google.com/o/oauth2/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/SERVICE_ACCOUNT_EMAIL"
+}
+
+```
+
+Make sure to store the key file securely, because it can be used to authenticate as your service account. You can move and rename this file however you would like.
+
+You can use service account key files to [authenticate an application as a service account](https://cloud.google.com/docs/authentication/production).
+
+#### or
 
 ```
 gcloud iam service-accounts create \
