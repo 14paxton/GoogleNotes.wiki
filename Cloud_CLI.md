@@ -17,6 +17,18 @@ If you called gcloud auth application-default login, this stores credentials in 
 > To authenticate for REST command line calls, you use the gcloud CLI. The [gcloud auth login]
 > (https://cloud.google.com/sdk/gcloud/reference/auth/login) command logs you in to gcloud with your user account, which should be done before > calling the API. The [gcloud auth print-access-token](https://cloud.google.com/sdk/gcloud/reference/auth/print-access-token) command is used > throughout the REST command line samples in this documentation to authenticate REST calls.
 
+> list service accounts
+```
+gcloud iam service-accounts keys list \
+    --iam-account=dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com
+```
+
+> get service account key
+```bash
+gcloud beta iam service-accounts keys get-public-key 37bfcecd9e659f3b8534748ccc8d1536a84a77e1 \
+    --iam-account=dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com --output-file=FILENAME
+```
+
 ### Client library user account authentication
 To authenticate for client library calls, you use the gcloud CLI. The [gcloud auth application-default login](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login) command logs you in to gcloud for application default credentials with your user account, which should be done before calling the API. The [gcloud auth application-default set-quota-project](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/set-quota-project) command must be used to set your project for billing and quotas related to API calls. Normally, this is the same project used by your agent, and you supply the project ID for the project you created in steps above.
 
@@ -45,35 +57,37 @@ SA_NAME: The name of the service account to create a key for.
 PROJECT_ID: Your Google Cloud project ID.
 
 ```
-gcloud iam service-accounts keys create KEY_FILE \
-    --iam-account=SA_NAME@PROJECT_ID.iam.gserviceaccount.com
+gcloud iam service-accounts keys create ~/gcp/dialogflowkeyfile \
+    --iam-account=dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com
 ```
 
 Output:
 
 ```
 created key [e44da1202f82f8f4bdd9d92bc412d1d8a837fa83] of type [json] as
-[/usr/home/username/KEY_FILE] for
-[SA_NAME@PROJECT_ID.iam.gserviceaccount.com]
+[/usr/home/username/~/gcp/dialogflowkeyfile] for
+[dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com]
 ```
 
 > The service account key file is now downloaded to your machine. After you download the key file, you cannot download it again.
 
 > The downloaded key has the following format, where PRIVATE_KEY is the private portion of the public/private key pair:
 
-```
+```json
+
 {
   "type": "service_account",
-  "project_id": "PROJECT_ID",
-  "private_key_id": "KEY_ID",
-  "private_key": "-----BEGIN PRIVATE KEY-----\nPRIVATE_KEY\n-----END PRIVATE KEY-----\n",
-  "client_email": "SERVICE_ACCOUNT_EMAIL",
-  "client_id": "CLIENT_ID",
+  "project_id": "dialogflow-378918",
+  "private_key_id": "f56f2e232e4ccea7d9e485b3b9023223f7ad9de0",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCrbTXHVdz1Mxaa\nKDVnj8N6CCI0AycHGj3vC/kAWe5qm3ytIH2GFBKfFKLNS1Eunvfy/pdb8pqazzmp\nNfTfswpd0EhM2lVSvejAtl9JEzko9Qm1zNTZ+DuddyNpp0/Dq+SkMbpej6AylacA\nn0hbxlJkGAd5CdRwElsh1gz75W0hZS8xkpC7gC/Q7IfQ9b/JIU5kElFL+hvMd6Bl\nPwuCoXcK8sLue1Vje+8C68JroGKy5QtS1aDNgmnbismTRK8xe4nVbyqnNJkAzKTV\njvmdfKT88aeawWkokxdxYnP6OWgoBOv3EXUvEXxYpFIPyQuBC/kuAyq1lPVY3MDz\n+MfAIjDFAgMBAAECggEAAKdU8w1LUSqyJXpUqOj8MwwkObCLnBs2SXcqHDnmOZqB\nD4d9L3uUxwpIjDARcUmCjaGj/lPe0Xz2WIthkYk8Ov6tUMlCHOrDysPgJHf3S7fn\n6iDEl3Jlo1m8Kn++Q1bZOnIoUTUY/WMNzdnNoSlJpgaAGMtGPt6001yJPwbb7DjH\nujMUz+ZxHY/hyIuw8Au9zCAzpE7+Z9O9N0S7RbwLBUxdWLZNny7CjiPbcggf0FSY\nsmsHsy92R3wAM+HBoZEK3JXffkV3sDd/chrR05/4Ohk6G3A91i0MMxaN0wjkwJqK\nKnrUuG+ku7r77SmrLKU+0HnhB7ljhWnAkDibwrzgjQKBgQDSH8BStpeLefyryUBl\nvFL/gcNlj/F+HQ33f7oRgKfwK7bRrPbQtmpnxPafk13/Fta32k1HqdGgNbp+eDk1\nosrCWOqHppPEA7K/2Z21QGgT3/M3nAs5sqy9uydU8eoiBRCnN3jeiU0094EBDK3r\nU8Xo5Rsuv6FXulpcvvgghgepuwKBgQDQ2pU35DUeXA/VN7aQY02ATsmjYtL0Q7Ja\nHpnvoI5S2B+fG2cJPmCuC8rC4ywfh5oUR/raOkpSS/GfzOL+3G2jGd+BRnH52dnt\nW/gqwIwf5eQo96N2oYA0AmgsUP5VG5j8j61xCcpdpfO/DCv35rmyjEPk6yoAgukW\nt52HABSnfwKBgGTv77lMETxlGyWChbbZYp1uvmh5Xy6P0nfEGaPyw7mxph7PEblt\nB2xVx4schZjWZcrnyRvVzedCKBY8tm63huMZR4BmWrFcfW9/oCzDhbuWZwWdph7P\nX/+8ecZqd2hkOn25PgzYtAfvpT7V0m4rTfT0qbwpPd4gnOvUqOkmuWOlAoGBALCx\nTG61pe7iag60DMMJECdOAK82y0wV/czaeNdPGTmjWNVN5JTgbgCxP0Az2z9thIBG\nCUcY64nGcEwGlcCSkjrbh8ih5YlAsmtqVIEu1x2ha67xGx0hMwpNQv7DIviz2XFK\nyKyKYOdrn9Rwor4fN9mDa2k/PxChsDsk6qOtAMxXAoGBAIV3N2nCe6oe/dWnvcbE\nH7wP9kkvapJb0sxtXPJkxM45GNZfHbitKA/taHIyfRMF0xBDMEbSG27XsKnabBTd\nk5RrR2Bm2fJJChNP/QZnazWrThhBxo5goI9+CI4XvBmMgXkzJ06zAtZp1X0nrs/j\ncGtTVbjCv+BE9UdD7nxh1ElR\n-----END PRIVATE KEY-----\n",
+  "client_email": "dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com",
+  "client_id": "105910646192605060829",
   "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-  "token_uri": "https://accounts.google.com/o/oauth2/token",
+  "token_uri": "https://oauth2.googleapis.com/token",
   "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
-  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/SERVICE_ACCOUNT_EMAIL"
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dialogflowserviceaccount%40dialogflow-378918.iam.gserviceaccount.com"
 }
+
 
 ```
 
