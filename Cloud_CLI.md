@@ -2,6 +2,7 @@
 # [CheatSheet](https://cloud.google.com/sdk/docs/cheatsheet)
 # [Properties](https://cloud.google.com/sdk/docs/properties)
 # [Script Commands](https://cloud.google.com/sdk/docs/scripting-gcloud)
+## [Automated Scripting](https://cloud.google.com/blog/products/management-tools/scripting-with-gcloud-a-beginners-guide-to-automating-gcp-tasks)
 ```gcloud init```
 
 If you called gcloud auth login, this stores credentials in your user directory on your computer. You may want to delete these credentials by calling:
