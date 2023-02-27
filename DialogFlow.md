@@ -1,3 +1,5 @@
+# [API Docs C# Client](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest)
+
 # Intents
 > A couple of things to look for:
 
