@@ -93,7 +93,7 @@ created key [e44da1202f82f8f4bdd9d92bc412d1d8a837fa83] of type [json] as
 
 Make sure to store the key file securely, because it can be used to authenticate as your service account. You can move and rename this file however you would like.
 
-You can use service account key files to [authenticate an application as a service account](https://cloud.google.com/docs/authentication/production).
+#### You can use service account key files to [authenticate an application as a service account](https://cloud.google.com/docs/authentication/production).
 
 #### or
 
@@ -103,20 +103,22 @@ dialogflowserviceaccount \
 --project dialogflow-378918
 ```
 
-Replace the following values:
+> Replace the following values:
 
-SERVICE_ACCOUNT_ID: the service account ID
-PROJECT_ID: the project ID
-To find these IDs, in Google Cloud, click the Navigation menu at the top-left of the screen, hold your pointer over IAM & Admin and click Service Accounts.
+```SERVICE_ACCOUNT_ID: the service account ID```
+```PROJECT_ID: the project ID```
+
+> To find these IDs, in Google Cloud, click the Navigation menu at the top-left of the screen, hold your pointer over IAM & Admin and click Service Accounts.
 
 The Email column shows the unique SERVICE_ACCOUNT_ID and PROJECT_ID for each of your service accounts in the following format:
 
-SERVICE_ACCOUNT_ID@PROJECT_ID.iam.gserviceaccount.com
+```SERVICE_ACCOUNT_ID@PROJECT_ID.iam.gserviceaccount.com```
 
-For example: A service account email address of my-service-account@my-project.iam.gserviceaccount.com has the following values:
+For example: A service account email address of ```my-service-account@my-project.iam.gserviceaccount.com``` has the following values:
 
-SERVICE_ACCOUNT_ID: my-service-account
-PROJECT_ID: my-project
+```SERVICE_ACCOUNT_ID: my-service-account```
+```PROJECT_ID: my-project```
+
 Grant your service account the appropriate role. The following sample command grants the Cloud Translation API User role. To determine the role to grant, see the documentation for the Cloud API you're using.
 
 ```
