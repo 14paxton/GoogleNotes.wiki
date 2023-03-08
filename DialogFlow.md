@@ -1,6 +1,5 @@
 # Key Terms
-
-image.png
+![Alt text](https://file%2B.vscode-resource.vscode-cdn.net/c%3A/Users/bp01232023/source/repos/GitHub/GoogleNotes.wiki/Capture.PNG?version%3D1678127684650)
 
 # [API Docs C# Client](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest)
 
