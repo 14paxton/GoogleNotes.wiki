@@ -1,6 +1,28 @@
 # Key Terms
 ![Alt text](https://file%2B.vscode-resource.vscode-cdn.net/c%3A/Users/bp01232023/source/repos/GitHub/GoogleNotes.wiki/Capture.PNG?version%3D1678127684650)
 
+# QUICK TID BITS
+
+- params
+
+  ```
+   $intent.params.user-input,
+   $session.params.user-input,
+   $page.params.valid-input,
+  ```
+
+- [functions](https://cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-append)
+
+  ```
+   $sys.func.CONCATENATE($session.params.user-authentication-map-key, $session.params.user-input)
+   $sys.func.JOIN(", ", $session.params.user-authentication-map)
+   $sys.func.TO_TEXT($session.params.user-authentication-map)
+   $sys.func.SUBSTITUTE("$sys.func.TO_TEXT($session.params.user-authentication-map)" , " { ", "PP")
+   "$sys.func.ADD($session.params.verify-member-attempt, 1)"
+  ```
+
+***
+
 # [API Docs C# Client](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest)
 
 # Intents
