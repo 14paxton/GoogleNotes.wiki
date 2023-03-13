@@ -1,5 +1,5 @@
 # Key Terms
-![Alt text](https://file%2B.vscode-resource.vscode-cdn.net/c%3A/Users/bp01232023/source/repos/GitHub/GoogleNotes.wiki/Capture.PNG?version%3D1678127684650)
+![](Capture.PNG)
 
 # QUICK TID BITS
 
