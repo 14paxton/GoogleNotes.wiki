@@ -43,17 +43,11 @@ You can use a fulfillment to provide presets that set or override current parame
 
 You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/reference/system-functions) to preset the parameter to a dynamically generated value.
 
-<html>
-<body>
-<!--StartFragment-->
-Parameter | Value
--- | --
-now | $sys.func.NOW()
-counter | $sys.func.ADD($session.params.counter, 1)
-new-cost | $sys.func.IDENTITY($session.params.other-cost)
-<!--EndFragment-->
-</body>
-</html>
+| Parameter 	| Value                                          	|
+|-----------	|------------------------------------------------	|
+| now       	| $sys.func.NOW()                                	|
+| counter   	| $sys.func.ADD($session.params.counter, 1)      	|
+| new-cost  	| $sys.func.IDENTITY($session.params.other-cost) 	|
 
 ***
 
