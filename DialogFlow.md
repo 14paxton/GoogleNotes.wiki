@@ -63,8 +63,10 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 > GitHub personal token. If you use a fine-grained personal access token, you need the > following permissions access:
 
-```Repository Permissions > Contents: Read and write~~~
+```Repository Permissions > Contents: Read and write```
 ```Repository Permissions > Metadata: Read-only (should be auto-selected after selecting Contents permission)```
+
+***
 
 # Quick Notes/References
 
