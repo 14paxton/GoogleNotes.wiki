@@ -48,6 +48,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 | now       	| ```$sys.func.NOW()```                       	|
 | counter   	| ```$sys.func.ADD($session.params.counter, 1)```      	|
 | new-cost  	| ```$sys.func.IDENTITY($session.params.other-cost)``` 	|
+| member-verified         |  $sys.func.IF("$session.params.member-found-count < 2 AND $session.params.member-found = true",  true,  false)"                       |
 
 ***
 
