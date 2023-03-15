@@ -46,11 +46,11 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 <html>
 <body>
 <!--StartFragment-->
-   Parameter | Value
-          -- | --
-         now | $sys.func.NOW()
-     counter | $sys.func.ADD($session.params.counter, 1)
-     new-cost | $sys.func.IDENTITY($session.params.other-cost)
+Parameter | Value
+-- | --
+now | $sys.func.NOW()
+counter | $sys.func.ADD($session.params.counter, 1)
+new-cost | $sys.func.IDENTITY($session.params.other-cost)
 <!--EndFragment-->
 </body>
 </html>
