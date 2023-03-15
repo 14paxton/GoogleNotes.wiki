@@ -52,6 +52,20 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ***
 
+# GitHub
+
+- access token = ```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```
+
+## Create Repo
+
+- GitHub repository URL:     
+  (for example: <https://api.github.com/repos/<repository_owner>/<repository_name>>)
+
+> GitHub personal token. If you use a fine-grained personal access token, you need the > following permissions access:
+
+```Repository Permissions > Contents: Read and write~~~
+```Repository Permissions > Metadata: Read-only (should be auto-selected after selecting Contents permission)```
+
 # Quick Notes/References
 
 - [Prebuilt Agents](https://dialogflow.cloud.google.com/cx/projects/dialogflow-378918/locations/us-central1/agents/96cc3d6a-66e6-4fb2-a065-4b1132fd905a/prebuilt)
