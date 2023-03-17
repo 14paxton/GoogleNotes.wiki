@@ -11,6 +11,10 @@
    $page.params.valid-input,
   ```
 
+  ```
+    $page.params.status = "FINAL"
+   $page.params.parameter-id.status = "UPDATED"
+   ```
 - [functions](https://cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-append)
 
   ```
