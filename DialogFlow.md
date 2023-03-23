@@ -73,6 +73,32 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ***
 
+# Agent Handoff
+
+Select Live agent handoff from the Add dialogue option dropdown.
+
+Add dialogue option dropdown menu
+
+This will result in an area to provide a custom JSON message.
+
+Live agent handoff text field
+
+Every target live agent system is different. Refer to the system's documentation as to what message format will be necessary to add to provide the proper communication parameters.
+
+As an example, if you're using [Business Messages](https://developers.google.com/business-communications/business-messages), the format that you'd enter here would look something like this:
+
+{
+   "userStatus": {
+    "requestedLiveAgent": true
+}
+}
+Copied!
+Please check the Business Messages documentation for the precise JSON message.
+
+For more information on Business Messages live agent handoff formats, see [Handoff from bot to live agent](https://developers.google.com/business-communications/business-messages/guides/how-to/message/conversations/bot-live-agent-handoff?hl=en).
+
+***
+
 # Quick Notes/References
 
 - [Prebuilt Agents](https://dialogflow.cloud.google.com/cx/projects/dialogflow-378918/locations/us-central1/agents/96cc3d6a-66e6-4fb2-a065-4b1132fd905a/prebuilt)
