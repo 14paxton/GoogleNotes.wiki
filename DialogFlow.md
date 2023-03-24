@@ -1,3 +1,23 @@
+# GoogleDialogFlow
+repo for GoogleDialogFlow
+
+
+# Attached Issues
+- https://veridianweb.atlassian.net/browse/WD-7034
+- https://veridianweb.atlassian.net/browse/WD-7033
+
+1)
+
+> Identify the roles, both the customers and your virtual agent, as well as all the potential use cases your virtual agent will need to address. Right personas, both 
+> for customers and virtual agents, so that conversations will take a natural shape. Model user agent interactions to help identify user requirements, handle all 
+> possible expected and don't forget unexpected user scenarios, that could occur for your business.
+
+2)
+
+> In order to understand why the customers reaching out to you, you'll need to be able to break down the individual parts of the conversation. The conversation will 
+>  include representative words and phrases, and you can use these to dissect and interpret the customer's needs and how you respond. There are three important parts 
+> to a conversation. Intense, identifying what the customer needs or wants you to do for them. Entities, identifying a thing the customer is referring to, and  
+>  parameters setting the variable of the thing the customer is referring to so that you can reference it later in the conversation.
 # Key Terms
 ![](Capture.PNG)
 
@@ -73,7 +93,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ***
 
-# [Webhooks(https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest)
+# [Webhooks](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest)
 ## request
 ```json
 "detectIntentResponseId": string,
@@ -124,10 +144,8 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 }
 ```
 
-
-
-
-
+## post request
+```curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: dialogflow-378918" -H "Content-Type: application/json; charset=utf-8" -d '{"queryInput": {"event": {"event": "custom-event"},"languageCode": "en"}, "queryParams": {"timeZone": "America/Los_Angeles"}}' "https://us-central1-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/us-central1/agents/340fe3aa-6e96-4ac3-b61b-00c79bd55733/sessions/1ca764-0e7-a39-581-11093b511 :detectIntent"```
 
 ***
 # Agent Handoff
@@ -163,20 +181,3 @@ For more information on Business Messages live agent handoff formats, see [Hando
 - [Customizable chat Dialog and Facebook integration](https://cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger#suggestion_chip_response_type?utm_source=codelabs&utm_medium=et&utm_campaign=CDR_lee_aiml_leedialogflowlabs_cx_&utm_content=-)
 - [internationalization (I18N)](https://cloud.google.com/dialogflow/cx/docs/concept/agent-multilingual)
   - [Language References](https://cloud.google.com/dialogflow/cx/docs/reference/language)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
