@@ -73,7 +73,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ***
 
-# (Webhooks)[https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest]
+# [Webhooks(https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest)
 ## request
 ```json
 "detectIntentResponseId": string,
