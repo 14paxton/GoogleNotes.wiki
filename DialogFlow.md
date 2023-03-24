@@ -73,6 +73,26 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ***
 
+# Webhooks
+## request body
+```json
+{"sessionInfo": {
+   "parameters": {
+     "item": "tshirt"
+   }
+ },
+ "fulfillmentInfo": {
+       "tag": "confirm"
+ }
+}
+```
+
+
+
+
+
+
+***
 # Agent Handoff
 
 Select Live agent handoff from the Add dialogue option dropdown.
