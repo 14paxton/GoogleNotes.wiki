@@ -73,8 +73,45 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ***
 
-# Webhooks
-## request body
+# (Webhooks)[https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest]
+## request
+```json
+"detectIntentResponseId": string,
+  "languageCode": string,
+  "fulfillmentInfo": {
+    object ([FulfillmentInfo](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest#FulfillmentInfo))
+  },
+  "intentInfo": {
+    object ([IntentInfo](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest#IntentInfo))
+  },
+  "pageInfo": {
+    object ([PageInfo](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/PageInfo))
+  },
+  "sessionInfo": {
+    object ([SessionInfo](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/SessionInfo))
+  },
+  "messages": [
+    {
+      object ([ResponseMessage](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#ResponseMessage))
+    }
+  ],
+  "payload": {
+    object
+  },
+  "sentimentAnalysisResult": {
+    object ([SentimentAnalysisResult](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest#SentimentAnalysisResult))
+  },
+
+  // Union field query can be only one of the following:
+  "text": string,
+  "triggerIntent": string,
+  "transcript": string,
+  "triggerEvent": string
+  // End of list of possible types for union field query.
+}
+```
+
+## dialog flow request body
 ```json
 {"sessionInfo": {
    "parameters": {
@@ -126,6 +163,7 @@ For more information on Business Messages live agent handoff formats, see [Hando
 - [Customizable chat Dialog and Facebook integration](https://cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger#suggestion_chip_response_type?utm_source=codelabs&utm_medium=et&utm_campaign=CDR_lee_aiml_leedialogflowlabs_cx_&utm_content=-)
 - [internationalization (I18N)](https://cloud.google.com/dialogflow/cx/docs/concept/agent-multilingual)
   - [Language References](https://cloud.google.com/dialogflow/cx/docs/reference/language)
+
 
 
 
