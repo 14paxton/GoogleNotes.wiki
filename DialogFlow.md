@@ -40,6 +40,10 @@ repo for GoogleDialogFlow
    "$sys.func.ADD($session.params.verify-member-attempt, 1)"
   ```
 
+```
+($sys.func.GET_FIELD($session.params, phone-number) != null OR $sys.func.GET_FIELD($session.params, last-4-ssn) != null) AND $session.params.member-verified != true AND $sys.func.GET_FIELD($session.params, security-code) = null
+```
+
 ***
 
 # [API Docs C# Client](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest)
