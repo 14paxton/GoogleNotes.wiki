@@ -1,11 +1,6 @@
 # GoogleDialogFlow
 repo for GoogleDialogFlow
 
-
-# Attached Issues
-- https://veridianweb.atlassian.net/browse/WD-7034
-- https://veridianweb.atlassian.net/browse/WD-7033
-
 1)
 
 > Identify the roles, both the customers and your virtual agent, as well as all the potential use cases your virtual agent will need to address. Right personas, both 
