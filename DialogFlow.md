@@ -93,7 +93,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 ***
 
 # [Webhooks](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest)
-## request
+## [Request](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3beta1#webhookrequest)
 ```json
 "detectIntentResponseId": string,
   "languageCode": string,
@@ -506,15 +506,13 @@ The Dialogflow CX Console will send an HTTPS request to the ngrok endpoint (<htt
 * [Official Dialogflow CX Golang SDK](https://github.com/googleapis/google-cloud-go/tree/main/dialogflow/cx/apiv3) - Official Dialogflow CX Golang SDK
 - [Official Dialogflow CX Documentation](https://cloud.google.com/dialogflow/cx/docs) - Official Dialogflow CX Documentation
 
-## Conclusion
+***
 
-This was a basic tutorial to learn Dialogflow CX webhooks using Golang.
-As you have seen in this example, the Dialoglfow CX SDK for Golang and the Dialogflow CX Tools like gcloud and `cxcli` CLIs can help us a lot and also they give us the possibility to create Agents and conversations easily.
-I hope this example project is useful to you.
+# Events
+## [EventHandler](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3beta1/EventHandler?hl=en)
+## [EventInput](https://cloud.google.com/dialogflow/es/docs/reference/rest/v2beta1/EventInput)
 
-That's all folks!
 
-Happy coding!
 
 ***
 
