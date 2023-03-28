@@ -128,6 +128,19 @@ Credentials in the following locations (in order):
 3. Google App Engine built-in credentials
 4. Google Cloud Shell built-in credentials
 5. Google Compute Engine built-in credentials
+
+### Use [gsutil](https://cloud.google.com/storage/docs/gsutil/commands/config) to create credential file
+
+
+### get/create user access key and secret
+1) navigate to [storage settings](https://console.cloud.google.com/storage/settings;tab=interoperability?project=vcu-virtual-assistant-bot)
+2) under "INTEROPERABILITY" tab 
+3) User account HMAC -> Access keys for your user account
+
+### [Credentials, access, security, and identity](https://support.google.com/googleapi/answer/6158857?hl=en)
+
+***
+
 ## [Service Account](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#iam-service-account-keys-create-gcloud)
 To open a terminal, click Terminal > New Terminal.
 
