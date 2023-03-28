@@ -43,57 +43,91 @@ gcloud auth application-default set-quota-project PROJECT_ID
 
 ## [Authenticating](https://cloud.google.com/code/docs/vscode/client-libraries#setting_up_authentication)
 
-google-cloud-java uses https://github.com/googleapis/google-auth-library-java to authenticate requests. google-auth-library-java supports a wide range of authentication types; see the project's [README](https://github.com/google/google-auth-library-java/blob/main/README.md) and [javadoc](https://cloud.google.com/java/docs/reference/google-auth-library/latest/overview) for more details.
+`google-cloud-java` uses
+[https://github.com/googleapis/google-auth-library-java](https://github.com/googleapis/google-auth-library-java)
+to authenticate requests. `google-auth-library-java` supports a wide range of authentication types;
+see the project's [README](https://github.com/google/google-auth-library-java/blob/main/README.md)
+and [javadoc](https://cloud.google.com/java/docs/reference/google-auth-library/latest/overview) for more
+details.
 
-Google Cloud Platform environment
-When using Google Cloud libraries from a Google Cloud Platform environment such as Compute Engine, Kubernetes Engine, or App Engine, no additional authentication steps are necessary.
+### Google Cloud Platform environment
+
+When using Google Cloud libraries from a Google Cloud Platform environment such as Compute Engine,
+Kubernetes Engine, or App Engine, no additional authentication steps are necessary.
 
 For example:
 
+```java
 Storage storage = StorageOptions.getDefaultInstance().getService();
+```
+
 or:
 
+```java
 CloudTasksClient cloudTasksClient = CloudTasksClient.create();
-Other environments
-Using a service account (recommended)
-[Generate a JSON service account key](https://cloud.google.com/storage/docs/authentication?hl=en#service_accounts).
+```
 
-After downloading that key, you must do one of the following:
+### Other environments
 
-Define the environment variable GOOGLE_APPLICATION_CREDENTIALS to be the location of the key. For example:
-export GOOGLE_APPLICATION_CREDENTIALS=/path/to/my/key.json
-Supply the JSON credentials file when building the service options. For example, this Storage object has the necessary permissions to interact with your Google Cloud Storage data:
-Storage storage = StorageOptions.newBuilder()
-    .setCredentials(ServiceAccountCredentials.fromStream(new FileInputStream("/path/to/my/key.json")))
-    .build()
-    .getService();
-Local development/testing
-If running locally for development/testing, you can use the [Google Cloud SDK](https://cloud.google.com/sdk/). Create Application Default Credentials with gcloud auth application-default login, and then google-cloud will automatically detect such credentials.
+#### Using a service account (recommended)
 
-Existing OAuth2 access token
-If you already have an OAuth2 access token, you can use it to authenticate (notice that in this case, the access token will not be automatically refreshed):
+1. [Generate a JSON service account key](https://cloud.google.com/storage/docs/authentication?hl=en#service_accounts).
 
+2. After downloading that key, you must do one of the following:
+    * Define the environment variable GOOGLE_APPLICATION_CREDENTIALS to be the location of the key.
+      For example:
+    ```bash
+    export GOOGLE_APPLICATION_CREDENTIALS=/path/to/my/key.json
+    ```
+    * Supply the JSON credentials file when building the service options. For example, this Storage
+      object has the necessary permissions to interact with your Google Cloud Storage data:
+    ```java
+    Storage storage = StorageOptions.newBuilder()
+        .setCredentials(ServiceAccountCredentials.fromStream(new FileInputStream("/path/to/my/key.json")))
+        .build()
+        .getService();
+    ```
+
+#### Local development/testing
+
+If running locally for development/testing, you can use the [Google Cloud SDK](https://cloud.google.com/sdk/).
+Create Application Default Credentials with `gcloud auth application-default login`, and then
+`google-cloud` will automatically detect such credentials.
+
+#### Existing OAuth2 access token
+
+If you already have an OAuth2 access token, you can use it to authenticate (notice that in this case, the
+access token will not be automatically refreshed):
+
+```java
 Credentials credentials = GoogleCredentials.create(new AccessToken(accessToken, expirationTime));
 Storage storage = StorageOptions.newBuilder()
     .setCredentials(credentials)
     .build()
     .getService();
+```
+
 or:
 
+```java
 Credentials credentials = GoogleCredentials.create(new AccessToken(accessToken, expirationTime));
 CloudTasksSettings cloudTasksSettings = CloudTasksSettings.newBuilder()
     .setCredentialProvider(FixedCredentialsProvider.create(credentials))
     .build();
 CloudTasksClient cloudTasksClient = CloudTasksClient.create(cloudTasksSettings);
-Application Default Credentials
-If no credentials are provided, google-cloud will attempt to detect them from the environment using GoogleCredentials.getApplicationDefault() which will search for Application Default Credentials in the following locations (in order):
+```
 
-The credentials file pointed to by the GOOGLE_APPLICATION_CREDENTIALS environment variable
-Credentials provided by the Google Cloud SDK gcloud auth application-default login command
-Google App Engine built-in credentials
-Google Cloud Shell built-in credentials
-Google Compute Engine built-in credentials
+### Application Default Credentials
 
+If no credentials are provided, `google-cloud` will attempt to detect them from the environment
+using `GoogleCredentials.getApplicationDefault()` which will search for Application Default
+Credentials in the following locations (in order):
+
+1. The credentials file pointed to by the `GOOGLE_APPLICATION_CREDENTIALS` environment variable
+2. Credentials provided by the Google Cloud SDK `gcloud auth application-default login` command
+3. Google App Engine built-in credentials
+4. Google Cloud Shell built-in credentials
+5. Google Compute Engine built-in credentials
 ## [Service Account](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#iam-service-account-keys-create-gcloud)
 To open a terminal, click Terminal > New Terminal.
 
