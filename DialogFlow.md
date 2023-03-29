@@ -542,6 +542,11 @@ For more information on Business Messages live agent handoff formats, see [Hando
 
 ***
 
+# Agent Responses
+## [Custom Payload](https://developers.google.com/assistant/df-asdk/rich-responses)
+
+***
+
 # Quick Notes/References
 
 - [Prebuilt Agents](https://dialogflow.cloud.google.com/cx/projects/dialogflow-378918/locations/us-central1/agents/96cc3d6a-66e6-4fb2-a065-4b1132fd905a/prebuilt)
