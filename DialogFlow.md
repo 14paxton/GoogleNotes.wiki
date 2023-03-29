@@ -544,6 +544,8 @@ For more information on Business Messages live agent handoff formats, see [Hando
 
 # Agent Responses
 ## [Custom Payload](https://developers.google.com/assistant/df-asdk/rich-responses)
+## [DialogFlow CX Doc](https://cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger#suggestion_chip_response_type)
+
 
 ***
 
