@@ -50,7 +50,13 @@ repo for GoogleDialogFlow
 ```  $sys.func.ADD( $sys.func.TO_NUMBER( $session.params.total-questions-resolved) ,  $sys.func.TO_NUMBER(  $session.params.resolved))" ```
 
 - when using func in parameter value be cognizant of quotation marks, they need to be there
-``` $sys.func.IF("$session.params.total-questions-resolved = null" , 0, 2) ```
+``` 
+$sys.func.IF("$session.params.account-found = null OR $session.params.account-found = false" , null , true)
+$sys.func.IF("($session.params.current-flow = null AND $session.params.current-route = null)" , null, {name : $session.params.current-flow , route : $session.params.current-route} )
+$sys.func.IF("$session.params.current-flow = null" , null , "{name : $session.params.current-flow , route : $session.params.current-route}")
+{name : $sys.func.TO_TEXT($session.params.current-flow) , route : $sys.func.TO_TEXT($session.params.current-route)}  
+
+```
 
 ***
 
