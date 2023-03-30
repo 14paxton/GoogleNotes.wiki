@@ -47,10 +47,10 @@ repo for GoogleDialogFlow
     AND $sys.func.GET_FIELD($session.params, security-code) = null
 ```
 
-```
-$sys.func.ADD( $sys.func.TO_NUMBER( $session.params.total-questions-resolved) ,  $sys.func.TO_NUMBER(  $session.params.resolved))"
+```  $sys.func.ADD( $sys.func.TO_NUMBER( $session.params.total-questions-resolved) ,  $sys.func.TO_NUMBER(  $session.params.resolved))" ```
 
-```
+- when using func in parameter value be cognizant of quotation marks, they need to be there
+``` $sys.func.IF("$session.params.total-questions-resolved = null" , 0, 2) ```
 
 ***
 
