@@ -185,6 +185,86 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ***
 
+## post request
+
+```curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: dialogflow-378918" -H "Content-Type: application/json; charset=utf-8" -d '{"queryInput": {"event": {"event": "custom-event"},"languageCode": "en"}, "queryParams": {"timeZone": "America/Los_Angeles"}}' "https://us-central1-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/us-central1/agents/340fe3aa-6e96-4ac3-b61b-00c79bd55733/sessions/1ca764-0e7-a39-581-11093b511 :detectIntent"```
+
+## [Response Body](https://cloud.google.com/dialogflow/cx/docs/concept/webhook#webhook-response)
+
+- [Docs](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse)
+- [fullfillment response](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#responsemessage)
+
+```json
+let jsonResponse = {
+   fulfillment_response: {
+     messages: [
+       {
+         text: {
+           text: ["This is a sample response."]
+         }
+       }
+     ]
+   },
+   sessionInfo: {
+     parameters: {
+          "sample-parameter": {
+              value: "sample1"
+          }
+     }
+   }
+ };
+
+ response.json(jsonResponse);
+```
+
+### custom Webhook with rich text and chips
+
+```json
+{
+   "fulfillment_response":{
+      "messages":[
+         {
+
+            "text":{
+               :[
+                  "Please select anyone"
+               ]
+            },
+            "payload":{
+               "richContent":[
+                  [
+                     {
+                        "type":"chips",
+                        "options":[
+                           {
+                              "text":"Chip 1",
+                              "image":{
+                                 "src":{
+                                    "rawUrl":"https://example.com/images/logo.png"
+                                 }
+                              },
+                              "link":"https://example.com"
+                           },
+                           {
+                              "text":"Chip 2",
+                              "image":{
+                                 "src":{
+                                    "rawUrl":"https://example.com/images/logo.png"
+                                 }
+                              },
+                              "link":"https://example.com"
+                           }
+                        ]
+                     }
+                  ]
+               ]
+            }
+         }
+      ]
+   }
+}
+```
+
 
 # Dialogflow CX Webhooks with Golang
 <!-- TOC -->
@@ -203,6 +283,9 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
   - [dialog flow  simple request body](#dialog-flow--simple-request-body)
   - [Response Body](#response-body)
   - [post request](#post-request)
+  - [post request](#post-request-1)
+  - [Response Body](#response-body-1)
+    - [custom Webhook with rich text and chips](#custom-webhook-with-rich-text-and-chips)
 - [Dialogflow CX Webhooks with Golang](#dialogflow-cx-webhooks-with-golang)
   - [Creating the Dialogflow CX Agent with the Console](#creating-the-dialogflow-cx-agent-with-the-console)
   - [Project Files](#project-files)
