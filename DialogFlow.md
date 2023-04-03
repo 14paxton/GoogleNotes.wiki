@@ -144,7 +144,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 }
 ```
 
-## dialog flow request body
+## dialog flow  simple request body
 ```json
 {"sessionInfo": {
    "parameters": {
@@ -154,6 +154,29 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
  "fulfillmentInfo": {
        "tag": "confirm"
  }
+}
+```
+
+## [Response Body](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookResponse)
+```json
+{
+  "fulfillmentResponse": {
+    object (FulfillmentResponse)
+  },
+  "pageInfo": {
+    object (PageInfo)
+  },
+  "sessionInfo": {
+    object (SessionInfo)
+  },
+  "payload": {
+    object
+  },
+
+  // Union field transition can be only one of the following:
+  "targetPage": string,
+  "targetFlow": string
+  // End of list of possible types for union field transition.
 }
 ```
 
@@ -176,8 +199,9 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 - [GitHub](#github)
   - [Create Repo](#create-repo)
 - [Webhooks](#webhooks)
-  - [request](#request)
-  - [dialog flow request body](#dialog-flow-request-body)
+  - [Request](#request)
+  - [dialog flow  simple request body](#dialog-flow--simple-request-body)
+  - [Response Body](#response-body)
   - [post request](#post-request)
 - [Dialogflow CX Webhooks with Golang](#dialogflow-cx-webhooks-with-golang)
   - [Creating the Dialogflow CX Agent with the Console](#creating-the-dialogflow-cx-agent-with-the-console)
@@ -194,8 +218,13 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
   - [Hybrid](#hybrid)
     - [Port-forwarding requests directly from Dialogflow CX Console to your laptop](#port-forwarding-requests-directly-from-dialogflow-cx-console-to-your-laptop)
   - [Resources](#resources)
-  - [Conclusion](#conclusion)
+- [Events](#events)
+  - [EventHandler](#eventhandler)
+  - [EventInput](#eventinput)
 - [Agent Handoff](#agent-handoff)
+- [Agent Responses](#agent-responses)
+  - [Custom Payload](#custom-payload)
+  - [DialogFlow CX Doc](#dialogflow-cx-doc)
 - [Quick Notes/References](#quick-notesreferences)
 
 <!-- /TOC -->
