@@ -194,7 +194,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 - [Docs](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse)
 - [fullfillment response](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#responsemessage)
 
-```json
+```javascript
 let jsonResponse = {
    fulfillment_response: {
      messages: [
@@ -265,6 +265,29 @@ let jsonResponse = {
 }
 ```
 
+### - rich text custom buttons
+```json
+{
+  "richContent": [
+    [
+      {
+        "type": "button",
+        "icon": {
+          "type": "chevron_right",
+          "color": "#FF9800"
+        },
+        "text": "Button text",
+        "link": "https://yoursite.org",
+        "event": {
+          "name": "",
+          "languageCode": "en",
+          "parameters": {}
+        }
+      }
+    ]
+  ]
+}
+```
 
 # Dialogflow CX Webhooks with Golang
 <!-- TOC -->
