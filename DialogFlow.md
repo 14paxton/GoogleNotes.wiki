@@ -328,6 +328,52 @@ let jsonResponse = {
 }
 ```
 
+### Custom Web Hooks
+#### Resources
+##### bot for front end calls i used
+> projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001 
+
+##### bot for backend/function/cli calls i used
+> projects/dialogflow-378918/locations/global/agents/6b645750-50d1-42bc-be58-cc8489cc2f24
+
+##### format for detectintent with session id
+``` projects/<Project ID>/locations/<Location ID>/agents/<AgentID>/sessions/<Session ID> ```
+
+- ex.
+```projects/dialogflow-378918/locations/global/agents/ab41f453-1740-49c5-b352-9f8017868355/sessions/dfMessenger-71737901```
+
+ # [WELCOME intent/ Default start call intent](https://cloud.google.com/dialogflow/cx/docs/concept/intent#welcome)
+
+- format
+```projects/<PROJECT_ID>/locations/<LOCATION_ID>/agents/<AGENT_ID>/intents/00000000-0000-0000-0000-000000000000```
+
+- ex.
+```projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001/intents/00000000-0000-0000-0000-000000000000```
+
+
+***
+#### CLI
+
+##### [test in API Console](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3beta1/projects.locations.agents.sessions/detectIntent?hl=en&apix=true&apix_params=%7B%22session%22%3A%22projects%2Fdialogflow-378918%2Flocations%2Fglobal%2Fagents%2F6b645750-50d1-42bc-be58-cc8489cc2f24%2Fsessions%2Fthis_is_a_session_id_123456%22%2C%22resource%22%3A%7B%22queryInput%22%3A%7B%22intent%22%3A%7B%22intent%22%3A%22projects%2Fdialogflow-378918%2Flocations%2Fglobal%2Fagents%2F069075ae-67c3-4223-88cc-137335336001%2Fintents%2F00000000-0000-0000-0000-000000000000%22%7D%2C%22languageCode%22%3A%22en%22%7D%2C%22queryParams%22%3A%7B%22timeZone%22%3A%22America%2FLos_Angeles%22%7D%7D%7D)
+
+- fyi
+  > use [OAuthPlayground](https://developers.google.com/oauthplayground/)
+  to get ACCESS TOKEN to test
+    > > need access token to test, but can set up function to have 0Auth already but using a service account or your own
+
+##### curl call , with body to trigger event
+```shell
+curl -m 70 -X POST <https://global-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001/sessions/this_is_a_session_id_123456:detectIntent> --header 'Authorization: Bearer ya29.a0Ael9sCM7Gfk0D95ta0FAr2CR_fMUk1mjyY9RHHOp-KR7xAMR5AjP1p9XNvFrkKhyPjrzfa_Il0YdOcNPCDhtCzLODrgzIEqXR_YyW_FkQWYm8VYTHA2jHD49UMuqyh1WBqdZUe3ukkbwKTpQiIHb2AVc8h4TaCgYKASASARMSFQF4udJh_4KVLgiUV5Gcufk4KcK_WQ0163' --header 'Accept: application/json' --header 'Content-Type: application/json'  --data '{"query_input":{"event":{"event":"initiate-bot-event"},"language_code":"en"},"queryParams":{"time_zone":"America/Los_Angeles"}}' --compressed
+```
+
+##### curl, call to trigger "WELCOME" event , or default start card
+
+```shell
+curl -m 70 -X POST <https://global-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001/sessions/this_is_a_session_id_123456:detectIntent> --header 'Authorization: Bearer ya29.a0Ael9sCM7Gfk0D95ta0FAr2CR_fMUk1mjyY9RHHOp-KR7xAMR5AjP1p9XNvFrkKhyPjrzfa_Il0YdOcNPCDhtCzLODrgzIEqXR_YyW_FkQWYm8VYTHA2jHD49UMuqyh1WBqdZUe3ukkbwKTpQiIHb2AVc8h4TaCgYKASASARMSFQF4udJh_4KVLgiUV5Gcufk4KcK_WQ0163' --header 'Accept: application/json' --header 'Content-Type: application/json' --data '{"queryInput":{"intent":{"intent":"projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001/intents/00000000-0000-0000-0000-000000000000"},"languageCode":"en"},"queryParams":{"timeZone":"America/Los_Angeles"}}' --compressed
+```
+
+
+
 ***
 
 # Events
