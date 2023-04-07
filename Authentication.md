@@ -1,7 +1,7 @@
 ﻿# [Authentication](https://cloud.google.com/docs/authentication)
 > [Use Cases](https://cloud.google.com/docs/authentication/use-cases)
 
-## Finding the best way to authenticate took the longest
+# TidBits
 
 When you use client libraries, you use [Application Default Credentials (ADC)](https://cloud.google.com/docs/authentication/application-default-credentials) to authenticate. For information about setting up ADC, see [Provide credentials for Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc). For information about using ADC with client libraries, see [Authenticate using client libraries](https://cloud.google.com/docs/authentication/client-libraries).
 
@@ -19,7 +19,7 @@ When you use client libraries, you use [Application Default Credentials (ADC)](h
 
 [Guide On Authenticating](https://cloud.google.com/docs/authentication)
 
-## Types of authentication
+# Types of authentication
 
 Authentication is required to access most resources and applications. This documentation supports technical practitioners creating application code with one of the following goals:
 
@@ -34,54 +34,258 @@ It is possible to route and store logs elsewhere
 
 ***
 
-[Many Google Cloud Platform events are logged in Cloud Audit Logs. You can filter these logs and forward them to Pub/Sub topics using sinks. These Pub/Sub topics can then send notifications that trigger Cloud Functions. This allows you to create custom events from any Google Cloud Platform service that produces audit logs.](https://cloud.google.com/functions/docs/calling/logging)
+
+> To authenticate for REST command line calls, you use the gcloud CLI. The [gcloud auth login]
+> (https://cloud.google.com/sdk/gcloud/reference/auth/login) command logs you in to gcloud with your user account, which should be done before > calling the API. The [gcloud auth print-access-token](https://cloud.google.com/sdk/gcloud/reference/auth/print-access-token) command is used > throughout the REST command line samples in this documentation to authenticate REST calls.
+
+> list service accounts
+```
+gcloud iam service-accounts keys list \
+    --iam-account=dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com
+```
+
+> get service account key
+```bash
+gcloud beta iam service-accounts keys get-public-key 37bfcecd9e659f3b8534748ccc8d1536a84a77e1 \
+    --iam-account=dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com --output-file=FILENAME
+```
+
+### Client library user account authentication
+To authenticate for client library calls, you use the gcloud CLI. The [gcloud auth application-default login](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login) command logs you in to gcloud for application default credentials with your user account, which should be done before calling the API. The [gcloud auth application-default set-quota-project](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/set-quota-project) command must be used to set your project for billing and quotas related to API calls. Normally, this is the same project used by your agent, and you supply the project ID for the project you created in steps above.
+
+The ```GOOGLE_APPLICATION_CREDENTIALS``` environment variable must not be set in order for your application default credentials to be used by client libraries.
+
+- To create application default credentials for your local environment:
+
+```
+gcloud auth application-default login
+gcloud auth application-default set-quota-project PROJECT_ID
+```
+
+## [Service Account](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#iam-service-account-keys-create-gcloud)
+To open a terminal, click Terminal > New Terminal.
+
+Create a service account to authenticate your API requests:
+
+Execute the [gcloud iam service-accounts keys create](https://cloud.google.com/sdk/gcloud/reference/iam/service-accounts/keys/create) command to create service account keys.
+
+Replace the following values:
+
+KEY_FILE: The path to a new output file for the private key—for example, ~/sa-private-key.json.
+SA_NAME: The name of the service account to create a key for.
+PROJECT_ID: Your Google Cloud project ID.
+
+```
+gcloud iam service-accounts keys create ~/gcp/dialogflowkeyfile \
+    --iam-account=dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com
+```
+
+Output:
+
+```
+created key [e44da1202f82f8f4bdd9d92bc412d1d8a837fa83] of type [json] as
+[/usr/home/username/~/gcp/dialogflowkeyfile] for
+[dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com]
+```
+
+> The service account key file is now downloaded to your machine. After you download the key file, you cannot download it again.
+
+> The downloaded key has the following format, where PRIVATE_KEY is the private portion of the public/private key pair:
+
+```json
+
+{
+  "type": "service_account",
+  "project_id": "dialogflow-378918",
+  "private_key_id": "f56f2e232e4ccea7d9e485b3b9023223f7ad9de0",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCrbTXHVdz1Mxaa\nKDVnj8N6CCI0AycHGj3vC/kAWe5qm3ytIH2GFBKfFKLNS1Eunvfy/pdb8pqazzmp\nNfTfswpd0EhM2lVSvejAtl9JEzko9Qm1zNTZ+DuddyNpp0/Dq+SkMbpej6AylacA\nn0hbxlJkGAd5CdRwElsh1gz75W0hZS8xkpC7gC/Q7IfQ9b/JIU5kElFL+hvMd6Bl\nPwuCoXcK8sLue1Vje+8C68JroGKy5QtS1aDNgmnbismTRK8xe4nVbyqnNJkAzKTV\njvmdfKT88aeawWkokxdxYnP6OWgoBOv3EXUvEXxYpFIPyQuBC/kuAyq1lPVY3MDz\n+MfAIjDFAgMBAAECggEAAKdU8w1LUSqyJXpUqOj8MwwkObCLnBs2SXcqHDnmOZqB\nD4d9L3uUxwpIjDARcUmCjaGj/lPe0Xz2WIthkYk8Ov6tUMlCHOrDysPgJHf3S7fn\n6iDEl3Jlo1m8Kn++Q1bZOnIoUTUY/WMNzdnNoSlJpgaAGMtGPt6001yJPwbb7DjH\nujMUz+ZxHY/hyIuw8Au9zCAzpE7+Z9O9N0S7RbwLBUxdWLZNny7CjiPbcggf0FSY\nsmsHsy92R3wAM+HBoZEK3JXffkV3sDd/chrR05/4Ohk6G3A91i0MMxaN0wjkwJqK\nKnrUuG+ku7r77SmrLKU+0HnhB7ljhWnAkDibwrzgjQKBgQDSH8BStpeLefyryUBl\nvFL/gcNlj/F+HQ33f7oRgKfwK7bRrPbQtmpnxPafk13/Fta32k1HqdGgNbp+eDk1\nosrCWOqHppPEA7K/2Z21QGgT3/M3nAs5sqy9uydU8eoiBRCnN3jeiU0094EBDK3r\nU8Xo5Rsuv6FXulpcvvgghgepuwKBgQDQ2pU35DUeXA/VN7aQY02ATsmjYtL0Q7Ja\nHpnvoI5S2B+fG2cJPmCuC8rC4ywfh5oUR/raOkpSS/GfzOL+3G2jGd+BRnH52dnt\nW/gqwIwf5eQo96N2oYA0AmgsUP5VG5j8j61xCcpdpfO/DCv35rmyjEPk6yoAgukW\nt52HABSnfwKBgGTv77lMETxlGyWChbbZYp1uvmh5Xy6P0nfEGaPyw7mxph7PEblt\nB2xVx4schZjWZcrnyRvVzedCKBY8tm63huMZR4BmWrFcfW9/oCzDhbuWZwWdph7P\nX/+8ecZqd2hkOn25PgzYtAfvpT7V0m4rTfT0qbwpPd4gnOvUqOkmuWOlAoGBALCx\nTG61pe7iag60DMMJECdOAK82y0wV/czaeNdPGTmjWNVN5JTgbgCxP0Az2z9thIBG\nCUcY64nGcEwGlcCSkjrbh8ih5YlAsmtqVIEu1x2ha67xGx0hMwpNQv7DIviz2XFK\nyKyKYOdrn9Rwor4fN9mDa2k/PxChsDsk6qOtAMxXAoGBAIV3N2nCe6oe/dWnvcbE\nH7wP9kkvapJb0sxtXPJkxM45GNZfHbitKA/taHIyfRMF0xBDMEbSG27XsKnabBTd\nk5RrR2Bm2fJJChNP/QZnazWrThhBxo5goI9+CI4XvBmMgXkzJ06zAtZp1X0nrs/j\ncGtTVbjCv+BE9UdD7nxh1ElR\n-----END PRIVATE KEY-----\n",
+  "client_email": "dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com",
+  "client_id": "105910646192605060829",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dialogflowserviceaccount%40dialogflow-378918.iam.gserviceaccount.com"
+}
 
 
+```
 
-> Route logs to new destinations with a Log Router and Sink
+Make sure to store the key file securely, because it can be used to authenticate as your service account. You can move and rename this file however you would like.
 
+#### You can use service account key files to [authenticate an application as a service account](https://cloud.google.com/docs/authentication/production).
 
+#### or
 
-https://cloud.google.com/logging/docs/routing/overview#destinations
+```
+gcloud iam service-accounts create \
+dialogflowserviceaccount \
+--project dialogflow-378918
+```
+
+> Replace the following values:
+
+```SERVICE_ACCOUNT_ID: the service account ID```
+```PROJECT_ID: the project ID```
+
+> To find these IDs, in Google Cloud, click the Navigation menu at the top-left of the screen, hold your pointer over IAM & Admin and click Service Accounts.
+
+The Email column shows the unique SERVICE_ACCOUNT_ID and PROJECT_ID for each of your service accounts in the following format:
+
+```SERVICE_ACCOUNT_ID@PROJECT_ID.iam.gserviceaccount.com```
+
+For example: A service account email address of ```my-service-account@my-project.iam.gserviceaccount.com``` has the following values:
+
+```SERVICE_ACCOUNT_ID: my-service-account```
+```PROJECT_ID: my-project```
+
+Grant your service account the appropriate role. The following sample command grants the Cloud Translation API User role. To determine the role to grant, see the documentation for the Cloud API you're using.
+
+```
+gcloud projects \
+add-iam-policy-binding \
+dialogflow-378918 \
+--member='serviceAccount:dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com' \
+--role='roles/cloudtranslate.user'
+```
+
+Create a service account key:
+
+```
+gcloud iam service-accounts keys \
+create key.json --iam-account \
+dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com
+```
+
+Set the key as your default credentials:
+
+```
+export \
+ GOOGLE_APPLICATION_CREDENTIALS=key.json
+
+```
+
+Optional: To permit users to [impersonate the service account](https://cloud.google.com/iam/docs/impersonating-service-accounts), run the ```gcloud iam service-accounts add-iam-policy-binding``` command to grant a user the Service Account User role (roles/iam.serviceAccountUser) on the service account:
+
+```
+gcloud iam service-accounts add-iam-policy-binding \
+    dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com \
+    --member="user:14paxton@gmail.com" \
+    --role="roles/iam.serviceAccountUser"
+Replace the following values:
+```
+
+> USER_EMAIL: the email address for the user
+
+> [Auth with Service Account File](https://cloud.google.com/sdk/docs/authorizing#authorize_with_a_service_account)
+```bash
+gcloud auth login --cred-file=/Users/bp/gcp/dialogflowkeyfile;              
+```
+
 
  
 
-Sinks control how Cloud Logging routes logs. Using sinks, you can route some or all of your logs to [supported destinations](https://cloud.google.com/logging/docs/routing/overview#destinations). Some of the reasons that you might want to control how your logs are routed include the following 
+# [Authenticating](https://cloud.google.com/code/docs/vscode/client-libraries#setting_up_authentication)
+
+`google-cloud-java` uses
+[https://github.com/googleapis/google-auth-library-java](https://github.com/googleapis/google-auth-library-java)
+to authenticate requests. `google-auth-library-java` supports a wide range of authentication types;
+see the project's [README](https://github.com/google/google-auth-library-java/blob/main/README.md)
+and [javadoc](https://cloud.google.com/java/docs/reference/google-auth-library/latest/overview) for more
+details.
+
+### Google Cloud Platform environment
+
+When using Google Cloud libraries from a Google Cloud Platform environment such as Compute Engine,
+Kubernetes Engine, or App Engine, no additional authentication steps are necessary.
+
+For example:
+
+```java
+Storage storage = StorageOptions.getDefaultInstance().getService();
+```
+
+or:
+
+```java
+CloudTasksClient cloudTasksClient = CloudTasksClient.create();
+```
+
+### Other environments
+
+#### Using a service account (recommended)
+
+1. [Generate a JSON service account key](https://cloud.google.com/storage/docs/authentication?hl=en#service_accounts).
+
+2. After downloading that key, you must do one of the following:
+    * Define the environment variable GOOGLE_APPLICATION_CREDENTIALS to be the location of the key.
+      For example:
+    ```bash
+    export GOOGLE_APPLICATION_CREDENTIALS=/path/to/my/key.json
+    ```
+    * Supply the JSON credentials file when building the service options. For example, this Storage
+      object has the necessary permissions to interact with your Google Cloud Storage data:
+    ```java
+    Storage storage = StorageOptions.newBuilder()
+        .setCredentials(ServiceAccountCredentials.fromStream(new FileInputStream("/path/to/my/key.json")))
+        .build()
+        .getService();
+    ```
+
+#### Local development/testing
+
+If running locally for development/testing, you can use the [Google Cloud SDK](https://cloud.google.com/sdk/).
+Create Application Default Credentials with `gcloud auth application-default login`, and then
+`google-cloud` will automatically detect such credentials.
+
+#### Existing OAuth2 access token
+
+If you already have an OAuth2 access token, you can use it to authenticate (notice that in this case, the
+access token will not be automatically refreshed):
+
+```java
+Credentials credentials = GoogleCredentials.create(new AccessToken(accessToken, expirationTime));
+Storage storage = StorageOptions.newBuilder()
+    .setCredentials(credentials)
+    .build()
+    .getService();
+```
+
+or:
+
+```java
+Credentials credentials = GoogleCredentials.create(new AccessToken(accessToken, expirationTime));
+CloudTasksSettings cloudTasksSettings = CloudTasksSettings.newBuilder()
+    .setCredentialProvider(FixedCredentialsProvider.create(credentials))
+    .build();
+CloudTasksClient cloudTasksClient = CloudTasksClient.create(cloudTasksSettings);
+```
+
+### Application Default Credentials
+
+If no credentials are provided, `google-cloud` will attempt to detect them from the environment
+using `GoogleCredentials.getApplicationDefault()` which will search for Application Default
+Credentials in the following locations (in order):
+
+1. The credentials file pointed to by the `GOOGLE_APPLICATION_CREDENTIALS` environment variable
+2. Credentials provided by the Google Cloud SDK `gcloud auth application-default login` command
+3. Google App Engine built-in credentials
+4. Google Cloud Shell built-in credentials
+5. Google Compute Engine built-in credentials
+
+### Use [gsutil](https://cloud.google.com/storage/docs/gsutil/commands/config) to create credential file
 
 
+### get/create user access key and secret
+1) navigate to [storage settings](https://console.cloud.google.com/storage/settings;tab=interoperability?project=vcu-virtual-assistant-bot)
+2) under "INTEROPERABILITY" tab 
+3) User account HMAC -> Access keys for your user account
 
-example
-
-https://cloud.google.com/functions/docs/samples/functions-log-stackdriver?hl=en#functions_log_stackdriver-java
-
- 
-
-
-
- 
-
-## Supported destinations
-
-You can use the Log Router to route certain logs to supported destinations in any Cloud project. Logging supports the following sink destinations:
-
-Cloud Logging log buckets: Provides storage in Cloud Logging. A [log bucket](https://cloud.google.com/logging/docs/routing/overview#buckets) can store logs ingested by multiple Google Cloud projects. You specify the data retention period, the data storage location, and the [log-views](https://cloud.google.com/logging/docs/logs-views) on a log bucket. Log views let you control which logs in a log bucket that a user can access. Log buckets are recommended storage when you want to troubleshoot your applications and services, or to analyze your log data. If you need to combine your Cloud Logging data with other data sources, then you can store your logs in log buckets that are upgraded to use Log Analytics, and then link that bucket to BigQuery. For information about viewing logs, see [Query and view logs overview](https://cloud.google.com/logging/docs/log-analytics) and [View logs routed to Cloud Logging buckets](https://cloud.google.com/logging/docs/export/using_exported_logs).
-
-Pub/Sub topics: Provides support for third-party integrations, such as [Splunk](https://cloud.google.com/architecture/exporting-stackdriver-logging-for-splunk), with Logging. Log entries are formatted into JSON and then delivered to a Pub/Sub topic. For information about viewing these logs, their organization, and how to configure a third-party integration, see [View logs routed to Pub/Sub](https://cloud.google.com/logging/docs/export/pubsub).
-
-BigQuery datasets: Provides storage of log entries in BigQuery datasets. You can use big data analysis capabilities on the stored logs. If you need to combine your Cloud Logging data with other data sources, then you can route your logs to BigQuery. An alternative is to store your logs in log buckets that are upgraded to use Log Analytics and then linked to BigQuery. For information about viewing logs routed to BigQuery, see [View logs routed to BigQuery](https://cloud.google.com/logging/docs/export/bigquery).
-
-Cloud Storage buckets: Provides inexpensive, long-term storage of log data in Cloud Storage. Log entries are stored as JSON files. For information about viewing these logs, how they are organized, and how late-arriving logs are handled, see [View logs routed to Cloud Storage](https://cloud.google.com/logging/docs/export/storage).
-
-
-***
-
-- [Guide on how to route logs to supported destinations](https://cloud.google.com/logging/docs/export/configure_export_v2)
+### [Credentials, access, security, and identity](https://support.google.com/googleapi/answer/6158857?hl=en)
 
 ## [ADC - Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials#GAC)
 
+
  ***
-
-
 
 ## [Google Identity](https://developers.google.com/identity)
 ## [Authorize With Service Account](https://developers.google.com/identity/protocols/oauth2/service-account)

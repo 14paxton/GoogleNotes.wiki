@@ -18,7 +18,7 @@ repo for GoogleDialogFlow
 
 # QUICK TID BITS
 
-- params
+## params
 
   ```
    $intent.params.user-input,
@@ -30,7 +30,7 @@ repo for GoogleDialogFlow
     $page.params.status = "FINAL"
    $page.params.parameter-id.status = "UPDATED"
    ```
-- [functions](https://cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-append)
+## [functions](https://cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-append)
 
   ```
    $sys.func.CONCATENATE($session.params.user-authentication-map-key, $session.params.user-input)
@@ -49,7 +49,7 @@ repo for GoogleDialogFlow
 
 ```  $sys.func.ADD( $sys.func.TO_NUMBER( $session.params.total-questions-resolved) ,  $sys.func.TO_NUMBER(  $session.params.resolved))" ```
 
-- when using func in parameter value be cognizant of quotation marks, they need to be there
+## when using func in parameter value be cognizant of quotation marks, they need to be there
 ``` 
 $sys.func.IF("$session.params.account-found = null OR $session.params.account-found = false" , null , true)
 $sys.func.IF("($session.params.current-flow = null AND $session.params.current-route = null)" , null, {name : $session.params.current-flow , route : $session.params.current-route} )
@@ -58,7 +58,7 @@ $sys.func.IF("$session.params.current-flow = null" , null , "{name : $session.pa
 
 ```
 
-- Here are possible ways to continue/resume a conversation by passing previously collected customer data from a previous conversation into a new conversation:
+## Here are possible ways to continue/resume a conversation by passing previously collected customer data from a previous conversation into a new conversation:
 
 You can create a custom implementation using a [webhook](https://cloud.google.com/dialogflow/cx/docs/concept/webhook) wherein a function will store the [parameter](https://cloud.google.com/dialogflow/cx/docs/basics#parm) and [forms](https://cloud.google.com/dialogflow/cx/docs/basics#form) you collected and use that to continue the chat from where the user left off during a conversation flow or a [session](https://cloud.google.com/dialogflow/cx/docs/concept/session). In the [webhookResponse](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse) you can set the fulfillment_response, target_page fields and session_info field to update and send back the stored parameters you collected from the previous conversation. 
 > Here’s an example of how to pass the session parameter, target page and fulfillment response from your webhook response:
@@ -97,6 +97,17 @@ You can create a custom implementation using a [webhook](https://cloud.google.co
                      }
                  }
 ```
+
+
+## [get the json key file from DialogFlow](https://support.woztell.com/portal/en/kb/articles/how-to-get-the-json-key-file-from-dialogflow)
+1) Once in the Google Cloud Platform, go to IAM & admin > Service account  > Create service account 
+2) Fill out the details of the service account and click on the button "create"
+3) Select "DialogFlow API Admin" in the field "Role"
+4) Now, once the creation of the service account is finalized, select it and     click on "Create Key"
+5) Select JSON as "key type"
+6) Download the new private key in JSON
+
+
 ***
 
 # [API Docs C# Client](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest)
