@@ -1,13 +1,22 @@
-# [DotNet Functions Framework](https://github.com/GoogleCloudPlatform/functions-framework-dotnet)
+# Quick Scripts
+- Enable APIs and services for functions
+```shell
+gcloud services enable \
+  cloudfunctions \
+  cloudbuild.googleapis.com \
+  chat.googleapis.com
+```
 
-***
-
-# [Tips and Tricks](https://cloud.google.com/functions/docs/bestpractices/tips?_ga=2.165287036.-213526365.1679410207#functions-tips-scopes-csharp)
+- [Tips and Tricks](https://cloud.google.com/functions/docs/bestpractices/tips?_ga=2.165287036.-213526365.1679410207#functions-tips-scopes-csharp)
 
 ***
 
 # [Write Function](https://cloud.google.com/functions/docs/writing#event-driven_functions)
 
+
+***
+# Client Libraries
+## [DotNet Functions Framework](https://github.com/GoogleCloudPlatform/functions-framework-dotnet)
 
 ***
 
