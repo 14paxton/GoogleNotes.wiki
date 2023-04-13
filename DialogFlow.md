@@ -159,39 +159,36 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 # [Webhooks](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest)
 ## [Request](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3beta1#webhookrequest)
 ```json
-"detectIntentResponseId": string,
-  "languageCode": string,
-  "fulfillmentInfo": {
-    object ([FulfillmentInfo](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest#FulfillmentInfo))
-  },
+{
+  "detectIntentResponseId": "e8379fe3-5090-44be-8df4-a064b5ebb3dc",
   "intentInfo": {
-    object ([IntentInfo](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest#IntentInfo))
+    "lastMatchedIntent": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/00000000-0000-0000-0000-000000000000",
+    "displayName": "Default Welcome Intent",
+    "confidence": 1.0
   },
   "pageInfo": {
-    object ([PageInfo](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/PageInfo))
+    "currentPage": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/flows/00000000-0000-0000-0000-000000000000/pages/START_PAGE",
+    "displayName": "Start Page"
   },
   "sessionInfo": {
-    object ([SessionInfo](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/SessionInfo))
+    "session": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/sessions/40e94b-779-70d-a9f-3e08ab3fe",
+    "parameters": { "name": "ziggy fresh" }
   },
+  "fulfillmentInfo": { "tag": "comm100-customfields" },
   "messages": [
     {
-      object ([ResponseMessage](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#ResponseMessage))
+      "text": {
+        "text": ["Greetings! How can I assist?"],
+        "redactedText": ["Greetings! How can I assist?"]
+      },
+      "responseType": "HANDLER_PROMPT",
+      "source": "VIRTUAL_AGENT"
     }
   ],
-  "payload": {
-    object
-  },
-  "sentimentAnalysisResult": {
-    object ([SentimentAnalysisResult](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest#SentimentAnalysisResult))
-  },
-
-  // Union field query can be only one of the following:
-  "text": string,
-  "triggerIntent": string,
-  "transcript": string,
-  "triggerEvent": string
-  // End of list of possible types for union field query.
+  "text": "hello",
+  "languageCode": "en"
 }
+
 ```
 
 ## dialog flow  simple request body
@@ -207,64 +204,46 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 }
 ```
 
-## [Response Body](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookResponse)
-```json
-{
-  "fulfillmentResponse": {
-    object (FulfillmentResponse)
-  },
-  "pageInfo": {
-    object (PageInfo)
-  },
-  "sessionInfo": {
-    object (SessionInfo)
-  },
-  "payload": {
-    object
-  },
-
-  // Union field transition can be only one of the following:
-  "targetPage": string,
-  "targetFlow": string
-  // End of list of possible types for union field transition.
-}
-```
-
 ## post request
 ```curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: dialogflow-378918" -H "Content-Type: application/json; charset=utf-8" -d '{"queryInput": {"event": {"event": "custom-event"},"languageCode": "en"}, "queryParams": {"timeZone": "America/Los_Angeles"}}' "https://us-central1-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/us-central1/agents/340fe3aa-6e96-4ac3-b61b-00c79bd55733/sessions/1ca764-0e7-a39-581-11093b511 :detectIntent"```
 
 ***
 
-## post request
-
-```curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: dialogflow-378918" -H "Content-Type: application/json; charset=utf-8" -d '{"queryInput": {"event": {"event": "custom-event"},"languageCode": "en"}, "queryParams": {"timeZone": "America/Los_Angeles"}}' "https://us-central1-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/us-central1/agents/340fe3aa-6e96-4ac3-b61b-00c79bd55733/sessions/1ca764-0e7-a39-581-11093b511 :detectIntent"```
-
 ## [Response Body](https://cloud.google.com/dialogflow/cx/docs/concept/webhook#webhook-response)
 
-- [Docs](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse)
-- [fullfillment response](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#responsemessage)
+- [webhookresponse RPC](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse)
+- [fullfillment response REST](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#responsemessage)
 
-```javascript
-let jsonResponse = {
-   fulfillment_response: {
-     messages: [
-       {
-         text: {
-           text: ["This is a sample response."]
-         }
-       }
-     ]
-   },
-   sessionInfo: {
-     parameters: {
-          "sample-parameter": {
-              value: "sample1"
-          }
-     }
-   }
- };
 
- response.json(jsonResponse);
+- [Response Body REST](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookResponse)
+```json
+{
+  "fulfillmentResponse": {
+    "mergeBehavior": null,
+    "messages": [
+      {
+        "text": {
+          "text": ["This is a sample response."]
+        }
+      }
+    ],
+    "ETag": null
+  },
+  "pageInfo": null,
+  "payload": null,
+  "sessionInfo": {
+    "parameters": {
+      "security-code": "jj444"
+    },
+    "session": null,
+    "ETag": null
+  },
+  "targetFlow": null,
+  "targetPage": null,
+  "ETag": null
+}
+
+
 ```
 
 ### custom Webhook with rich text and chips
@@ -276,7 +255,7 @@ let jsonResponse = {
          {
 
             "text":{
-               :[
+              "text" :[
                   "Please select anyone"
                ]
             },
