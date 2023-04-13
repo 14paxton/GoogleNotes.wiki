@@ -58,47 +58,6 @@ $sys.func.IF("$session.params.current-flow = null" , null , "{name : $session.pa
 
 ```
 
-## Here are possible ways to continue/resume a conversation by passing previously collected customer data from a previous conversation into a new conversation:
-
-You can create a custom implementation using a [webhook](https://cloud.google.com/dialogflow/cx/docs/concept/webhook) wherein a function will store the [parameter](https://cloud.google.com/dialogflow/cx/docs/basics#parm) and [forms](https://cloud.google.com/dialogflow/cx/docs/basics#form) you collected and use that to continue the chat from where the user left off during a conversation flow or a [session](https://cloud.google.com/dialogflow/cx/docs/concept/session). In the [webhookResponse](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse) you can set the fulfillment_response, target_page fields and session_info field to update and send back the stored parameters you collected from the previous conversation. 
-> Here’s an example of how to pass the session parameter, target page and fulfillment response from your webhook response:
-
-```json
-             {
-                  sessionInfo: {
-                       parameters: {
-                                param1: {
-                                      value: "sample1"
-                                 }
-                       }
-                    },
-                   targetPage: projects / <Project ID>/locations/<Location ID>/agents/<Agent ID>/flows/<Flow ID>/pages/<Page ID>,
-                   fulfillment_response: {
-                                  messages: [{
-                                            text: [“This is where you left”],
-                                   }]
-                    }
-               }
-```     
-     
-> You can use [APIs or Client Libraries ](https://cloud.google.com/dialogflow/cx/docs/reference) to set the queryParams.parameters and queryParams.currentPage in the detectIntent method.
-
-> Here’s a sample reference using [REST API](https://cloud.google.com/dialogflow/cx/docs/reference/rest) to set the [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/QueryParameters) of the [detectIntent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments.sessions/detectIntent#request-body) method request body:
-
-```
-               {
-                   queryParams: {
-                          parameters: {
-                                 param1: {
-                                         value: "sample1"
-                                  },
-                         currentPage: projects/<Project ID>/locations/<Location ID>/agents/<Agent ID>/flows/<Flow ID>/pages/<Page ID>,
-                         }
-                     }
-                 }
-```
-
-
 ## [get the json key file from DialogFlow](https://support.woztell.com/portal/en/kb/articles/how-to-get-the-json-key-file-from-dialogflow)
 1) Once in the Google Cloud Platform, go to IAM & admin > Service account  > Create service account 
 2) Fill out the details of the service account and click on the button "create"
@@ -317,6 +276,66 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
   ]
 }
 ```
+### trigger event with response
+```json
+{
+  "queryInput": {
+    "event": {
+      "event": "custom-event" // custom event to be triggered
+    },
+    "languageCode": "en"
+  },
+  "queryParams": {
+    "timeZone": "America/Los_Angeles"
+  }
+}
+```
+
+### In the webhookResponse, you can set the fulfillment_response and target_page fields to send a fulfillment response as well as transition to another page respectively. Here’s an example below:
+#### Here are possible ways to continue/resume a conversation by passing previously collected customer data from a previous conversation into a new conversation:
+
+You can create a custom implementation using a [webhook](https://cloud.google.com/dialogflow/cx/docs/concept/webhook) wherein a function will store the [parameter](https://cloud.google.com/dialogflow/cx/docs/basics#parm) and [forms](https://cloud.google.com/dialogflow/cx/docs/basics#form) you collected and use that to continue the chat from where the user left off during a conversation flow or a [session](https://cloud.google.com/dialogflow/cx/docs/concept/session). In the [webhookResponse](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse) you can set the fulfillment_response, target_page fields and session_info field to update and send back the stored parameters you collected from the previous conversation. 
+> Here’s an example of how to pass the session parameter, target page and fulfillment response from your webhook response:
+
+```json
+{
+  "sessionInfo": {
+    "parameters": {
+      "param1": {
+        "value": "sample1"
+      }
+    }
+  },
+  "targetPage": "projects / <Project ID>/locations/<Location ID>/agents/<Agent ID>/flows/<Flow ID>/pages/<Page ID>",
+  "fulfillment_response": {
+    "messages": [
+      {
+        "text": ["This is where you left"]
+      }
+    ]
+  }
+}
+
+```     
+     
+> You can use [APIs or Client Libraries ](https://cloud.google.com/dialogflow/cx/docs/reference) to set the queryParams.parameters and queryParams.currentPage in the detectIntent method.
+
+> Here’s a sample reference using [REST API](https://cloud.google.com/dialogflow/cx/docs/reference/rest) to set the [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/QueryParameters) of the [detectIntent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments.sessions/detectIntent#request-body) method request body:
+
+```json
+{
+  "queryParams": {
+    "parameters": {
+      "param1": {
+        "value": "sample1"
+      },
+      "currentPage": "projects/<Project ID>/locations/<Location ID>/agents/<Agent ID>/flows/<Flow ID>/pages/<Page ID>"
+    }
+  }
+}
+
+```
+
 
 ### Custom Web Hooks
 #### Resources
