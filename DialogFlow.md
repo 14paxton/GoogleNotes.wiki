@@ -121,6 +121,17 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ## Detect Intent Request 
 
+```json
+{
+  "queryInput": {
+    "text": {
+      "text": "test"
+    },
+    "languageCode": "en"
+  }
+}
+```
+
 ### trigger event
 ```json
 {
@@ -136,8 +147,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 }
 ```
 
-## Detect Intent Response
-
+### Set params and current page
 > Here’s a sample reference using [REST API](https://cloud.google.com/dialogflow/cx/docs/reference/rest) to set the [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/QueryParameters) of the [detectIntent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments.sessions/detectIntent#request-body) method request body:
 
 ```json
@@ -154,6 +164,195 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ```
 
+## Detect Intent Response
+
+```json
+{
+  "responseId": "0b057315-59c1-4648-a5a5-ebdbeee9d51c",
+  "queryResult": {
+    "text": "test",
+    "languageCode": "en",
+    "responseMessages": [
+      {
+        "text": {
+          "text": [
+            "Hope I'm doing well. You're welcome to test me as often as you want."
+          ],
+          "allowPlaybackInterruption": true
+        }
+      },
+      {}
+    ],
+    "currentPage": {
+      "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/flows/00000000-0000-0000-0000-000000000000/pages/START_PAGE",
+      "displayName": "Start Page"
+    },
+    "intent": {
+      "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
+      "displayName": "small_talk.user.testing_agent"
+    },
+    "intentDetectionConfidence": 1,
+    "diagnosticInfo": {
+      "Triggered Transition Names": [
+        "807b27e2-59da-4a37-8b1c-c7d109cb816f",
+        "807b27e2-59da-4a37-8b1c-c7d109cb816f"
+      ],
+      "Session Id": "da076b-87b-097-895-278d3c502",
+      "Execution Sequence": [
+        {
+          "Step 1": {
+            "InitialState": {
+              "MatchedIntent": {
+                "Active": true,
+                "Type": "NLU",
+                "DisplayName": "small_talk.user.testing_agent",
+                "Score": 1,
+                "Id": "3a13ea29-83bd-4131-9144-2f511b42fcc2"
+              },
+              "FlowState": {
+                "Name": "Default Start Flow",
+                "FlowId": "00000000-0000-0000-0000-000000000000",
+                "PageState": {
+                  "Name": "Start Page",
+                  "Status": "ENTERING_PAGE",
+                  "PageId": "START_PAGE"
+                },
+                "Version": 0
+              }
+            },
+            "Type": "INITIAL_STATE"
+          }
+        },
+        {
+          "Step 2": {
+            "FunctionExecution": {
+              "Responses": []
+            },
+            "Type": "STATE_MACHINE",
+            "StateMachine": {
+              "TargetFlow": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de",
+              "TriggeredTransitionRouteGroupId": "06382ff9-54f6-40b1-a3f3-c6fbbaa5b27c",
+              "FlowState": {
+                "Version": 0,
+                "FlowId": "00000000-0000-0000-0000-000000000000",
+                "Name": "Default Start Flow",
+                "PageState": {
+                  "PageId": "START_PAGE",
+                  "Name": "Start Page",
+                  "Status": "TRANSITION_ROUTING"
+                }
+              },
+              "TriggeredTransitionRouteId": "807b27e2-59da-4a37-8b1c-c7d109cb816f",
+              "TriggeredIntent": "small_talk.user.testing_agent",
+              "FlowLevelTransition": true
+            }
+          }
+        },
+        {
+          "Step 3": {
+            "FunctionExecution": {
+              "Responses": [
+                {
+                  "text": {
+                    "redactedText": [
+                      "Hope I'm doing well. You're welcome to test me as often as you want."
+                    ],
+                    "text": [
+                      "Hope I'm doing well. You're welcome to test me as often as you want."
+                    ],
+                    "allowPlaybackInterruption": true
+                  },
+                  "responseType": "HANDLER_PROMPT",
+                  "source": "VIRTUAL_AGENT"
+                }
+              ]
+            },
+            "Type": "STATE_MACHINE",
+            "StateMachine": {
+              "FlowLevelTransition": true,
+              "FlowState": {
+                "PageState": {
+                  "Name": "Start Page",
+                  "Status": "TRANSITION_ROUTING",
+                  "PageId": "START_PAGE"
+                },
+                "FlowId": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de",
+                "Version": 0,
+                "Name": "General-Flow"
+              },
+              "TriggeredTransitionRouteGroupId": "e9d8d883-5ae1-4aca-8505-1362cf3031d5",
+              "TriggeredIntent": "small_talk.user.testing_agent",
+              "TriggeredTransitionRouteId": "807b27e2-59da-4a37-8b1c-c7d109cb816f",
+              "TargetPage": "END_FLOW"
+            }
+          }
+        },
+        {
+          "Step 4": {
+            "Type": "STATE_MACHINE",
+            "StateMachine": {
+              "FlowState": {
+                "FlowId": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de",
+                "Version": 0,
+                "Name": "General-Flow",
+                "PageState": {
+                  "PageId": "END_FLOW",
+                  "Name": "End Flow",
+                  "Status": "ENTERING_PAGE"
+                }
+              }
+            }
+          }
+        },
+        {
+          "Step 5": {
+            "StateMachine": {
+              "FlowState": {
+                "Version": 0,
+                "FlowId": "00000000-0000-0000-0000-000000000000",
+                "PageState": {
+                  "PageId": "START_PAGE",
+                  "Status": "TRANSITION_ROUTING",
+                  "Name": "Start Page"
+                },
+                "Name": "Default Start Flow"
+              }
+            },
+            "Type": "STATE_MACHINE"
+          }
+        }
+      ],
+      "Alternative Matched Intents": [
+        {
+          "Active": true,
+          "Type": "NLU",
+          "Id": "3a13ea29-83bd-4131-9144-2f511b42fcc2",
+          "Score": 1,
+          "DisplayName": "small_talk.user.testing_agent"
+        }
+      ],
+      "Transition Targets Chain": [
+        {
+          "TargetFlow": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de"
+        },
+        {
+          "TargetPage": "END_FLOW"
+        }
+      ]
+    },
+    "match": {
+      "intent": {
+        "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
+        "displayName": "small_talk.user.testing_agent"
+      },
+      "resolvedInput": "test",
+      "matchType": "INTENT",
+      "confidence": 1
+    }
+  },
+  "responseType": "FINAL"
+}
+```
 ***
 
 # [Webhooks](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest)
