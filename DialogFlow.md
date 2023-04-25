@@ -132,6 +132,21 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 }
 ```
 
+### trigger intent
+```json
+{
+  "queryInput": {
+    "languageCode": "en",
+    "intent": {
+      "intent": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/335ebd4c-bb93-4ed1-bd4c-610789dbb7ea"
+    }
+  },
+  "queryParams": {
+    "timeZone": "America/Los_Angeles"
+  }
+}
+```
+
 ### trigger event
 ```json
 {
