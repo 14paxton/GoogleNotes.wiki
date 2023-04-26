@@ -1,19 +1,22 @@
 # GoogleDialogFlow
+
 repo for GoogleDialogFlow
 
 1)
 
-> Identify the roles, both the customers and your virtual agent, as well as all the potential use cases your virtual agent will need to address. Right personas, both 
-> for customers and virtual agents, so that conversations will take a natural shape. Model user agent interactions to help identify user requirements, handle all 
+> Identify the roles, both the customers and your virtual agent, as well as all the potential use cases your virtual agent will need to address. Right personas, both
+> for customers and virtual agents, so that conversations will take a natural shape. Model user agent interactions to help identify user requirements, handle all
 > possible expected and don't forget unexpected user scenarios, that could occur for your business.
 
 2)
 
-> In order to understand why the customers reaching out to you, you'll need to be able to break down the individual parts of the conversation. The conversation will 
->  include representative words and phrases, and you can use these to dissect and interpret the customer's needs and how you respond. There are three important parts 
+> In order to understand why the customers reaching out to you, you'll need to be able to break down the individual parts of the conversation. The conversation will
+> include representative words and phrases, and you can use these to dissect and interpret the customer's needs and how you respond. There are three important parts
 > to a conversation. Intense, identifying what the customer needs or wants you to do for them. Entities, identifying a thing the customer is referring to, and  
->  parameters setting the variable of the thing the customer is referring to so that you can reference it later in the conversation.
+> parameters setting the variable of the thing the customer is referring to so that you can reference it later in the conversation.
+>
 # Key Terms
+
 ![](Capture.PNG)
 
 # QUICK TID BITS
@@ -30,6 +33,7 @@ repo for GoogleDialogFlow
     $page.params.status = "FINAL"
    $page.params.parameter-id.status = "UPDATED"
    ```
+
 ## [functions](https://cloud.google.com/dialogflow/cx/docs/reference/system-functions#func-append)
 
   ```
@@ -47,10 +51,11 @@ repo for GoogleDialogFlow
     AND $sys.func.GET_FIELD($session.params, security-code) = null
 ```
 
-```  $sys.func.ADD( $sys.func.TO_NUMBER( $session.params.total-questions-resolved) ,  $sys.func.TO_NUMBER(  $session.params.resolved))" ```
+```$sys.func.ADD( $sys.func.TO_NUMBER( $session.params.total-questions-resolved) ,  $sys.func.TO_NUMBER(  $session.params.resolved))"```
 
 ## when using func in parameter value be cognizant of quotation marks, they need to be there
-``` 
+
+```
 $sys.func.IF("$session.params.account-found = null OR $session.params.account-found = false" , null , true)
 $sys.func.IF("($session.params.current-flow = null AND $session.params.current-route = null)" , null, {name : $session.params.current-flow , route : $session.params.current-route} )
 $sys.func.IF("$session.params.current-flow = null" , null , "{name : $session.params.current-flow , route : $session.params.current-route}")
@@ -59,41 +64,44 @@ $sys.func.IF("$session.params.current-flow = null" , null , "{name : $session.pa
 ```
 
 ## [get the json key file from DialogFlow](https://support.woztell.com/portal/en/kb/articles/how-to-get-the-json-key-file-from-dialogflow)
-1) Once in the Google Cloud Platform, go to IAM & admin > Service account  > Create service account 
+
+1) Once in the Google Cloud Platform, go to IAM & admin > Service account  > Create service account
 2) Fill out the details of the service account and click on the button "create"
 3) Select "DialogFlow API Admin" in the field "Role"
 4) Now, once the creation of the service account is finalized, select it and     click on "Create Key"
 5) Select JSON as "key type"
 6) Download the new private key in JSON
 
-
 ***
 
 # [API Docs C# Client](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest)
 
 # Intents
+>
 > A couple of things to look for:
 
-- Note that as you enter your training phrase, Dialogflow CX will automatically annotate your entities. If it doesn't do so, you may need to 
+- Note that as you enter your training phrase, Dialogflow CX will automatically annotate your entities. If it doesn't do so, you may need to
     update your entity (by adding a synonym) or by manually annotating the training phrase yourself.
-    Shorter training phrases: Dialogflow's NLU system can also work with shorter training phrases and we have provided a couple of examples 
+    Shorter training phrases: Dialogflow's NLU system can also work with shorter training phrases and we have provided a couple of examples
     here.
-- Over-training: Too many training phrases for an intent may cause over-training and a less desirable result. It is best practice to use 
+- Over-training: Too many training phrases for an intent may cause over-training and a less desirable result. It is best practice to use
   iterative and incremental testing and add in training phrases in the case that there isn't an intent matched.
 
 ***
 
 # Parameters
+
 ## [Presets](https://cloud.google.com/dialogflow/cx/docs/concept/fulfillment#param-preset)
+
 You can use a fulfillment to provide presets that set or override current parameter values. These presets will be applied before resolving static response messages or calling a webhook.
 
 You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/reference/system-functions) to preset the parameter to a dynamically generated value.
 
-| Parameter 	| Value                                          	|
-|-----------	|------------------------------------------------	|
-| now       	| ```$sys.func.NOW()```                       	|
-| counter   	| ```$sys.func.ADD($session.params.counter, 1)```      	|
-| new-cost  	| ```$sys.func.IDENTITY($session.params.other-cost)``` 	|
+| Parameter  | Value                                           |
+|----------- |------------------------------------------------ |
+| now        | ```$sys.func.NOW()```                        |
+| counter    | ```$sys.func.ADD($session.params.counter, 1)```       |
+| new-cost   | ```$sys.func.IDENTITY($session.params.other-cost)```  |
 | member-verified         |  $sys.func.IF("$session.params.member-found-count < 2 AND $session.params.member-found = true",  true,  false)"                       |
 
 ***
@@ -104,7 +112,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ## Create Repo
 
-- GitHub repository URL:     
+- GitHub repository URL:
   (for example: <https://api.github.com/repos/<repository_owner>/<repository_name>>)
 
 > GitHub personal token. If you use a fine-grained personal access token, you need the > following permissions access:
@@ -116,10 +124,10 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 ***
 
 # [Detect Intent](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.SessionsClient#Google_Cloud_Dialogflow_Cx_V3_SessionsClient_DetectIntent_Google_Cloud_Dialogflow_Cx_V3_DetectIntentRequest_Google_Api_Gax_Grpc_CallSettings_)
-     
-> You can use [APIs or Client Libraries ](https://cloud.google.com/dialogflow/cx/docs/reference) to set the queryParams.parameters and queryParams.currentPage in the detectIntent method.
 
-## Detect Intent Request 
+> You can use [APIs or Client Libraries](https://cloud.google.com/dialogflow/cx/docs/reference) to set the queryParams.parameters and queryParams.currentPage in the detectIntent method.
+
+## Detect Intent Request
 
 ```json
 {
@@ -133,6 +141,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 ```
 
 ### trigger intent
+
 ```json
 {
   "queryInput": {
@@ -148,6 +157,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 ```
 
 ### trigger event
+
 ```json
 {
   "queryInput": {
@@ -163,6 +173,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 ```
 
 ### Set params and current page
+>
 > Here’s a sample reference using [REST API](https://cloud.google.com/dialogflow/cx/docs/reference/rest) to set the [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/QueryParameters) of the [detectIntent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments.sessions/detectIntent#request-body) method request body:
 
 ```json
@@ -183,195 +194,111 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ```json
 {
-  "responseId": "0b057315-59c1-4648-a5a5-ebdbeee9d51c",
+  "responseId": string,
   "queryResult": {
-    "text": "test",
-    "languageCode": "en",
-    "responseMessages": [
-      {
-        "text": {
-          "text": [
-            "Hope I'm doing well. You're welcome to test me as often as you want."
-          ],
-          "allowPlaybackInterruption": true
-        }
-      },
-      {}
-    ],
-    "currentPage": {
-      "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/flows/00000000-0000-0000-0000-000000000000/pages/START_PAGE",
-      "displayName": "Start Page"
-    },
-    "intent": {
-      "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
-      "displayName": "small_talk.user.testing_agent"
-    },
-    "intentDetectionConfidence": 1,
-    "diagnosticInfo": {
-      "Triggered Transition Names": [
-        "807b27e2-59da-4a37-8b1c-c7d109cb816f",
-        "807b27e2-59da-4a37-8b1c-c7d109cb816f"
-      ],
-      "Session Id": "da076b-87b-097-895-278d3c502",
-      "Execution Sequence": [
-        {
-          "Step 1": {
-            "InitialState": {
-              "MatchedIntent": {
-                "Active": true,
-                "Type": "NLU",
-                "DisplayName": "small_talk.user.testing_agent",
-                "Score": 1,
-                "Id": "3a13ea29-83bd-4131-9144-2f511b42fcc2"
-              },
-              "FlowState": {
-                "Name": "Default Start Flow",
-                "FlowId": "00000000-0000-0000-0000-000000000000",
-                "PageState": {
-                  "Name": "Start Page",
-                  "Status": "ENTERING_PAGE",
-                  "PageId": "START_PAGE"
-                },
-                "Version": 0
-              }
-            },
-            "Type": "INITIAL_STATE"
-          }
-        },
-        {
-          "Step 2": {
-            "FunctionExecution": {
-              "Responses": []
-            },
-            "Type": "STATE_MACHINE",
-            "StateMachine": {
-              "TargetFlow": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de",
-              "TriggeredTransitionRouteGroupId": "06382ff9-54f6-40b1-a3f3-c6fbbaa5b27c",
-              "FlowState": {
-                "Version": 0,
-                "FlowId": "00000000-0000-0000-0000-000000000000",
-                "Name": "Default Start Flow",
-                "PageState": {
-                  "PageId": "START_PAGE",
-                  "Name": "Start Page",
-                  "Status": "TRANSITION_ROUTING"
-                }
-              },
-              "TriggeredTransitionRouteId": "807b27e2-59da-4a37-8b1c-c7d109cb816f",
-              "TriggeredIntent": "small_talk.user.testing_agent",
-              "FlowLevelTransition": true
-            }
-          }
-        },
-        {
-          "Step 3": {
-            "FunctionExecution": {
-              "Responses": [
-                {
-                  "text": {
-                    "redactedText": [
-                      "Hope I'm doing well. You're welcome to test me as often as you want."
-                    ],
-                    "text": [
-                      "Hope I'm doing well. You're welcome to test me as often as you want."
-                    ],
-                    "allowPlaybackInterruption": true
-                  },
-                  "responseType": "HANDLER_PROMPT",
-                  "source": "VIRTUAL_AGENT"
-                }
-              ]
-            },
-            "Type": "STATE_MACHINE",
-            "StateMachine": {
-              "FlowLevelTransition": true,
-              "FlowState": {
-                "PageState": {
-                  "Name": "Start Page",
-                  "Status": "TRANSITION_ROUTING",
-                  "PageId": "START_PAGE"
-                },
-                "FlowId": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de",
-                "Version": 0,
-                "Name": "General-Flow"
-              },
-              "TriggeredTransitionRouteGroupId": "e9d8d883-5ae1-4aca-8505-1362cf3031d5",
-              "TriggeredIntent": "small_talk.user.testing_agent",
-              "TriggeredTransitionRouteId": "807b27e2-59da-4a37-8b1c-c7d109cb816f",
-              "TargetPage": "END_FLOW"
-            }
-          }
-        },
-        {
-          "Step 4": {
-            "Type": "STATE_MACHINE",
-            "StateMachine": {
-              "FlowState": {
-                "FlowId": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de",
-                "Version": 0,
-                "Name": "General-Flow",
-                "PageState": {
-                  "PageId": "END_FLOW",
-                  "Name": "End Flow",
-                  "Status": "ENTERING_PAGE"
-                }
-              }
-            }
-          }
-        },
-        {
-          "Step 5": {
-            "StateMachine": {
-              "FlowState": {
-                "Version": 0,
-                "FlowId": "00000000-0000-0000-0000-000000000000",
-                "PageState": {
-                  "PageId": "START_PAGE",
-                  "Status": "TRANSITION_ROUTING",
-                  "Name": "Start Page"
-                },
-                "Name": "Default Start Flow"
-              }
-            },
-            "Type": "STATE_MACHINE"
-          }
-        }
-      ],
-      "Alternative Matched Intents": [
-        {
-          "Active": true,
-          "Type": "NLU",
-          "Id": "3a13ea29-83bd-4131-9144-2f511b42fcc2",
-          "Score": 1,
-          "DisplayName": "small_talk.user.testing_agent"
-        }
-      ],
-      "Transition Targets Chain": [
-        {
-          "TargetFlow": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de"
-        },
-        {
-          "TargetPage": "END_FLOW"
-        }
-      ]
-    },
-    "match": {
-      "intent": {
-        "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
-        "displayName": "small_talk.user.testing_agent"
-      },
-      "resolvedInput": "test",
-      "matchType": "INTENT",
-      "confidence": 1
-    }
+    object (QueryResult)
   },
-  "responseType": "FINAL"
+  "outputAudio": string,
+  "outputAudioConfig": {
+    object (OutputAudioConfig)
+  },
+  "responseType": enum (ResponseType),
+  "allowCancellation": boolean
 }
 ```
+
+***
+
+# [Match Intent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3beta1/projects.locations.agents.sessions/matchIntent?apix_params=%7B%22session%22%3A%22projects%2Fvcu-virtual-assistant-bot%2Flocations%2Fglobal%2Fagents%2F8ec51540-2933-43d6-aad5-355545059bfe%2Fsessions%2Fcd205a-958-7fc-5d5-0824cd93b%22%2C%22resource%22%3A%7B%22queryInput%22%3A%7B%22languageCode%22%3A%22en%22%2C%22intent%22%3A%7B%22intent%22%3A%22projects%2Fvcu-virtual-assistant-bot%2Flocations%2Fglobal%2Fagents%2F8ec51540-2933-43d6-aad5-355545059bfe%2Fintents%2F335ebd4c-bb93-4ed1-bd4c-610789dbb7ea%22%7D%7D%2C%22queryParams%22%3A%7B%22timeZone%22%3A%22America%2FLos_Angeles%22%7D%7D%7D&apix=true)
+
+## Request Body
+
+```json
+{
+  "queryInput": {
+    "languageCode": "en",
+    "intent": {
+      "intent": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/335ebd4c-bb93-4ed1-bd4c-610789dbb7ea"
+    }
+  },
+  "queryParams": {
+    "timeZone": "America/Los_Angeles"
+  }
+}
+```
+
+## Response Body
+
+```json
+{
+  "triggerIntent": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/335ebd4c-bb93-4ed1-bd4c-610789dbb7ea",
+  "matches": [
+    {
+      "intent": {
+        "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/335ebd4c-bb93-4ed1-bd4c-610789dbb7ea",
+        "displayName": "additional-feedback"
+      },
+      "matchType": "DIRECT_INTENT",
+      "confidence": 1
+    }
+  ],
+  "currentPage": {
+    "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/flows/798f5699-958d-4fb2-abd5-2f16837b059f/pages/20f79bd5-019d-4f07-a64e-e6740122b731",
+    "displayName": "additional-feedback"
+  }
+}
+```
+
+***
+
+# [Fulfill Intent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3beta1/projects.locations.agents.sessions/fulfillIntent?apix_params=%7B%22session%22%3A%22projects%2Fvcu-virtual-assistant-bot%2Flocations%2Fglobal%2Fagents%2F8ec51540-2933-43d6-aad5-355545059bfe%2Fsessions%2Fcd205a-958-7fc-5d5-0824cd93b%22%2C%22resource%22%3A%7B%22matchIntentRequest%22%3A%7B%22session%22%3A%22projects%2Fvcu-virtual-assistant-bot%2Flocations%2Fglobal%2Fagents%2F8ec51540-2933-43d6-aad5-355545059bfe%2Fsessions%2Fcd205a-958-7fc-5d5-0824cd93b%22%2C%22queryInput%22%3A%7B%22languageCode%22%3A%22en%22%2C%22intent%22%3A%7B%22intent%22%3A%22projects%2Fvcu-virtual-assistant-bot%2Flocations%2Fglobal%2Fagents%2F8ec51540-2933-43d6-aad5-355545059bfe%2Fintents%2F335ebd4c-bb93-4ed1-bd4c-610789dbb7ea%22%7D%7D%2C%22persistParameterChanges%22%3Atrue%7D%2C%22match%22%3A%7B%22intent%22%3A%7B%22name%22%3A%22projects%2Fvcu-virtual-assistant-bot%2Flocations%2Fglobal%2Fagents%2F8ec51540-2933-43d6-aad5-355545059bfe%2Fintents%2F335ebd4c-bb93-4ed1-bd4c-610789dbb7ea%22%2C%22displayName%22%3A%22additional-feedback%22%7D%2C%22matchType%22%3A%22DIRECT_INTENT%22%2C%22confidence%22%3A1%7D%7D%7D&apix=true)
+
+## Request Body
+
+```json
+{
+  "matchIntentRequest": {
+    "session": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/sessions/cd205a-958-7fc-5d5-0824cd93b",
+    "queryInput": {
+      "languageCode": "en",
+      "intent": {
+        "intent": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/335ebd4c-bb93-4ed1-bd4c-610789dbb7ea"
+      }
+    },
+    "persistParameterChanges": true
+  },
+  "match": {
+    "intent": {
+      "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/335ebd4c-bb93-4ed1-bd4c-610789dbb7ea",
+      "displayName": "additional-feedback"
+    },
+    "matchType": "DIRECT_INTENT",
+    "confidence": 1
+  }
+}
+```
+
+## Response Body
+
+```json
+{
+  "responseId": string,
+  "queryResult": {
+    object (QueryResult)
+  },
+  "outputAudio": string,
+  "outputAudioConfig": {
+    object (OutputAudioConfig)
+  }
+}
+```
+
 ***
 
 # [Webhooks](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookRequest)
+
 ## [Request](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3beta1#webhookrequest)
+
 ```json
 {
   "detectIntentResponseId": "e8379fe3-5090-44be-8df4-a064b5ebb3dc",
@@ -406,6 +333,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 ```
 
 ## dialog flow  simple request body
+
 ```json
 {"sessionInfo": {
    "parameters": {
@@ -419,6 +347,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 ```
 
 ## post request
+
 ```curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: dialogflow-378918" -H "Content-Type: application/json; charset=utf-8" -d '{"queryInput": {"event": {"event": "custom-event"},"languageCode": "en"}, "queryParams": {"timeZone": "America/Los_Angeles"}}' "https://us-central1-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/us-central1/agents/340fe3aa-6e96-4ac3-b61b-00c79bd55733/sessions/1ca764-0e7-a39-581-11093b511 :detectIntent"```
 
 ***
@@ -428,8 +357,8 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 - [webhookresponse RPC](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse)
 - [fullfillment response REST](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/Fulfillment#responsemessage)
 
-
 - [Response Body REST](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/WebhookResponse)
+
 ```json
 {
   "fulfillmentResponse": {
@@ -509,6 +438,7 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 ```
 
 ### - rich text custom buttons
+
 ```json
 {
   "richContent": [
@@ -531,13 +461,14 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
   ]
 }
 ```
+
 #### In the webhookResponse
 
 > you can set the fulfillment_response and target_page fields to send a fulfillment response as well as transition to another page respectively. Here’s an example below:
 
-##### Here are possible ways to continue/resume a conversation by passing previously collected customer data from a previous conversation into a new conversation:
+##### Here are possible ways to continue/resume a conversation by passing previously collected customer data from a previous conversation into a new conversation
 
-You can create a custom implementation using a [webhook](https://cloud.google.com/dialogflow/cx/docs/concept/webhook) wherein a function will store the [parameter](https://cloud.google.com/dialogflow/cx/docs/basics#parm) and [forms](https://cloud.google.com/dialogflow/cx/docs/basics#form) you collected and use that to continue the chat from where the user left off during a conversation flow or a [session](https://cloud.google.com/dialogflow/cx/docs/concept/session). In the [webhookResponse](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse) you can set the fulfillment_response, target_page fields and session_info field to update and send back the stored parameters you collected from the previous conversation. 
+You can create a custom implementation using a [webhook](https://cloud.google.com/dialogflow/cx/docs/concept/webhook) wherein a function will store the [parameter](https://cloud.google.com/dialogflow/cx/docs/basics#parm) and [forms](https://cloud.google.com/dialogflow/cx/docs/basics#form) you collected and use that to continue the chat from where the user left off during a conversation flow or a [session](https://cloud.google.com/dialogflow/cx/docs/concept/session). In the [webhookResponse](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse) you can set the fulfillment_response, target_page fields and session_info field to update and send back the stored parameters you collected from the previous conversation.
 > Here’s an example of how to pass the session parameter, target page and fulfillment response from your webhook response:
 
 ```json
@@ -559,25 +490,30 @@ You can create a custom implementation using a [webhook](https://cloud.google.co
   }
 }
 
-```     
+```
 
 ***
 
 ### Custom Web Hooks
+
 #### Resources
+
 ##### bot for front end calls i used
-> projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001 
+>
+> projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001
 
 ##### bot for backend/function/cli calls i used
+>
 > projects/dialogflow-378918/locations/global/agents/6b645750-50d1-42bc-be58-cc8489cc2f24
 
 ##### format for detectintent with session id
+
 ``` projects/<Project ID>/locations/<Location ID>/agents/<AgentID>/sessions/<Session ID> ```
 
 - ex.
 ```projects/dialogflow-378918/locations/global/agents/ab41f453-1740-49c5-b352-9f8017868355/sessions/dfMessenger-71737901```
 
- # [WELCOME intent/ Default start call intent](https://cloud.google.com/dialogflow/cx/docs/concept/intent#welcome)
+# [WELCOME intent/ Default start call intent](https://cloud.google.com/dialogflow/cx/docs/concept/intent#welcome)
 
 - format
 ```projects/<PROJECT_ID>/locations/<LOCATION_ID>/agents/<AGENT_ID>/intents/00000000-0000-0000-0000-000000000000```
@@ -585,8 +521,8 @@ You can create a custom implementation using a [webhook](https://cloud.google.co
 - ex.
 ```projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001/intents/00000000-0000-0000-0000-000000000000```
 
-
 ***
+
 #### CLI
 
 ##### [test in API Console](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3beta1/projects.locations.agents.sessions/detectIntent?hl=en&apix=true&apix_params=%7B%22session%22%3A%22projects%2Fdialogflow-378918%2Flocations%2Fglobal%2Fagents%2F6b645750-50d1-42bc-be58-cc8489cc2f24%2Fsessions%2Fthis_is_a_session_id_123456%22%2C%22resource%22%3A%7B%22queryInput%22%3A%7B%22intent%22%3A%7B%22intent%22%3A%22projects%2Fdialogflow-378918%2Flocations%2Fglobal%2Fagents%2F069075ae-67c3-4223-88cc-137335336001%2Fintents%2F00000000-0000-0000-0000-000000000000%22%7D%2C%22languageCode%22%3A%22en%22%7D%2C%22queryParams%22%3A%7B%22timeZone%22%3A%22America%2FLos_Angeles%22%7D%7D%7D)
@@ -597,6 +533,7 @@ You can create a custom implementation using a [webhook](https://cloud.google.co
     > > need access token to test, but can set up function to have 0Auth already but using a service account or your own
 
 ##### curl call , with body to trigger event
+
 ```shell
 curl -m 70 -X POST <https://global-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001/sessions/this_is_a_session_id_123456:detectIntent> --header 'Authorization: Bearer ya29.a0Ael9sCM7Gfk0D95ta0FAr2CR_fMUk1mjyY9RHHOp-KR7xAMR5AjP1p9XNvFrkKhyPjrzfa_Il0YdOcNPCDhtCzLODrgzIEqXR_YyW_FkQWYm8VYTHA2jHD49UMuqyh1WBqdZUe3ukkbwKTpQiIHb2AVc8h4TaCgYKASASARMSFQF4udJh_4KVLgiUV5Gcufk4KcK_WQ0163' --header 'Accept: application/json' --header 'Content-Type: application/json'  --data '{"query_input":{"event":{"event":"initiate-bot-event"},"language_code":"en"},"queryParams":{"time_zone":"America/Los_Angeles"}}' --compressed
 ```
@@ -607,15 +544,13 @@ curl -m 70 -X POST <https://global-dialogflow.googleapis.com/v3/projects/dialogf
 curl -m 70 -X POST <https://global-dialogflow.googleapis.com/v3/projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001/sessions/this_is_a_session_id_123456:detectIntent> --header 'Authorization: Bearer ya29.a0Ael9sCM7Gfk0D95ta0FAr2CR_fMUk1mjyY9RHHOp-KR7xAMR5AjP1p9XNvFrkKhyPjrzfa_Il0YdOcNPCDhtCzLODrgzIEqXR_YyW_FkQWYm8VYTHA2jHD49UMuqyh1WBqdZUe3ukkbwKTpQiIHb2AVc8h4TaCgYKASASARMSFQF4udJh_4KVLgiUV5Gcufk4KcK_WQ0163' --header 'Accept: application/json' --header 'Content-Type: application/json' --data '{"queryInput":{"intent":{"intent":"projects/dialogflow-378918/locations/global/agents/069075ae-67c3-4223-88cc-137335336001/intents/00000000-0000-0000-0000-000000000000"},"languageCode":"en"},"queryParams":{"timeZone":"America/Los_Angeles"}}' --compressed
 ```
 
-
-
 ***
 
 # Events
+
 ## [EventHandler](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3beta1/EventHandler?hl=en)
+
 ## [EventInput](https://cloud.google.com/dialogflow/es/docs/reference/rest/v2beta1/EventInput)
-
-
 
 ***
 
@@ -646,9 +581,10 @@ For more information on Business Messages live agent handoff formats, see [Hando
 ***
 
 # Agent Responses
-## [Custom Payload](https://developers.google.com/assistant/df-asdk/rich-responses)
-## [DialogFlow CX Doc](https://cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger#suggestion_chip_response_type)
 
+## [Custom Payload](https://developers.google.com/assistant/df-asdk/rich-responses)
+
+## [DialogFlow CX Doc](https://cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger#suggestion_chip_response_type)
 
 ***
 
