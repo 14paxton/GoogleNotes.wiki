@@ -32,6 +32,12 @@ Note: Logging interprets query expressions that use the YYYY-MM-DD format as YYY
 
 ### [READ LOGS](https://cloud.google.com/sdk/gcloud/reference/logging/read)
 
+#### Quick Scripts
+
+```shell
+gcloud logging read "resource.type=global AND jsonPayload.queryResult.responseMessages.conversationSuccess.metadata.resolved:*" --freshness="1d" --resource-names="projects/vcu-virtual-assistant-bot" --limit=1
+```
+
 
 ***
 
