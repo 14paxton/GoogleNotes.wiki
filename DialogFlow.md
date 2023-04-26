@@ -588,6 +588,16 @@ For more information on Business Messages live agent handoff formats, see [Hando
 
 ***
 
+# Testing
+
+## Select All Test checkboxes for Environment settings
+
+```javascript
+for( let e of document.querySelectorAll("mat-option")){
+    e.click();
+}
+```
+
 # Quick Notes/References
 
 - [Prebuilt Agents](https://dialogflow.cloud.google.com/cx/projects/dialogflow-378918/locations/us-central1/agents/96cc3d6a-66e6-4fb2-a065-4b1132fd905a/prebuilt)
