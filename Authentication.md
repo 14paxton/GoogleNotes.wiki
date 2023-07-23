@@ -1,21 +1,20 @@
-﻿# [Authentication](https://cloud.google.com/docs/authentication)
+# [Authentication](https://cloud.google.com/docs/authentication)
+
 > [Use Cases](https://cloud.google.com/docs/authentication/use-cases)
 
 # TidBits
 
-When you use client libraries, you use [Application Default Credentials (ADC)](https://cloud.google.com/docs/authentication/application-default-credentials) to authenticate. For information about setting up ADC, see [Provide credentials for Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc). For information about using ADC with client libraries, see [Authenticate using client libraries](https://cloud.google.com/docs/authentication/client-libraries).
+When you use client libraries, you use [Application Default Credentials (ADC)](https://cloud.google.com/docs/authentication/application-default-credentials) to authenticate. For information about
+setting up ADC, see [Provide credentials for Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc). For information about using ADC with client
+libraries, see [Authenticate using client libraries](https://cloud.google.com/docs/authentication/client-libraries).
 
-        
-
- ADC searches for credentials in the following locations:
+ADC searches for credentials in the following locations:
 
 [GOOGLE_APPLICATION_CREDENTIALS environment variable](https://cloud.google.com/docs/authentication/application-default-credentials#GAC)
 
 [User credentials set up with the Google Cloud CLI](https://cloud.google.com/docs/authentication/application-default-credentials#personal)
 
 [The attached service account, as provided by the metadata server](https://cloud.google.com/docs/authentication/application-default-credentials#attached-sa)
-
-
 
 [Guide On Authenticating](https://cloud.google.com/docs/authentication)
 
@@ -36,22 +35,30 @@ It is possible to route and store logs elsewhere
 
 
 > To authenticate for REST command line calls, you use the gcloud CLI. The [gcloud auth login]
-> (https://cloud.google.com/sdk/gcloud/reference/auth/login) command logs you in to gcloud with your user account, which should be done before > calling the API. The [gcloud auth print-access-token](https://cloud.google.com/sdk/gcloud/reference/auth/print-access-token) command is used > throughout the REST command line samples in this documentation to authenticate REST calls.
+> (https://cloud.google.com/sdk/gcloud/reference/auth/login) command logs you in to gcloud with your user account, which should be done before > calling the API.
+> The [gcloud auth print-access-token](https://cloud.google.com/sdk/gcloud/reference/auth/print-access-token) command is used > throughout the REST command line samples in this documentation to
+> authenticate REST calls.
 
 > list service accounts
+
 ```
 gcloud iam service-accounts keys list \
     --iam-account=dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com
 ```
 
 > get service account key
+
 ```bash
 gcloud beta iam service-accounts keys get-public-key 37bfcecd9e659f3b8534748ccc8d1536a84a77e1 \
     --iam-account=dialogflowserviceaccount@dialogflow-378918.iam.gserviceaccount.com --output-file=FILENAME
 ```
 
 ### Client library user account authentication
-To authenticate for client library calls, you use the gcloud CLI. The [gcloud auth application-default login](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login) command logs you in to gcloud for application default credentials with your user account, which should be done before calling the API. The [gcloud auth application-default set-quota-project](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/set-quota-project) command must be used to set your project for billing and quotas related to API calls. Normally, this is the same project used by your agent, and you supply the project ID for the project you created in steps above.
+
+To authenticate for client library calls, you use the gcloud CLI. The [gcloud auth application-default login](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login) command logs
+you in to gcloud for application default credentials with your user account, which should be done before calling the API.
+The [gcloud auth application-default set-quota-project](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/set-quota-project) command must be used to set your project for billing
+and quotas related to API calls. Normally, this is the same project used by your agent, and you supply the project ID for the project you created in steps above.
 
 The ```GOOGLE_APPLICATION_CREDENTIALS``` environment variable must not be set in order for your application default credentials to be used by client libraries.
 
@@ -63,6 +70,7 @@ gcloud auth application-default set-quota-project PROJECT_ID
 ```
 
 ## [Service Account](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#iam-service-account-keys-create-gcloud)
+
 To open a terminal, click Terminal > New Terminal.
 
 Create a service account to authenticate your API requests:
@@ -138,7 +146,8 @@ For example: A service account email address of ```my-service-account@my-project
 ```SERVICE_ACCOUNT_ID: my-service-account```
 ```PROJECT_ID: my-project```
 
-Grant your service account the appropriate role. The following sample command grants the Cloud Translation API User role. To determine the role to grant, see the documentation for the Cloud API you're using.
+Grant your service account the appropriate role. The following sample command grants the Cloud Translation API User role. To determine the role to grant, see the documentation for the Cloud API you're
+using.
 
 ```
 gcloud projects \
@@ -164,7 +173,8 @@ export \
 
 ```
 
-Optional: To permit users to [impersonate the service account](https://cloud.google.com/iam/docs/impersonating-service-accounts), run the ```gcloud iam service-accounts add-iam-policy-binding``` command to grant a user the Service Account User role (roles/iam.serviceAccountUser) on the service account:
+Optional: To permit users to [impersonate the service account](https://cloud.google.com/iam/docs/impersonating-service-accounts), run the ```gcloud iam service-accounts add-iam-policy-binding```
+command to grant a user the Service Account User role (roles/iam.serviceAccountUser) on the service account:
 
 ```
 gcloud iam service-accounts add-iam-policy-binding \
@@ -177,12 +187,10 @@ Replace the following values:
 > USER_EMAIL: the email address for the user
 
 > [Auth with Service Account File](https://cloud.google.com/sdk/docs/authorizing#authorize_with_a_service_account)
+
 ```bash
 gcloud auth login --cred-file=/Users/bp/gcp/dialogflowkeyfile;              
 ```
-
-
- 
 
 # [Authenticating](https://cloud.google.com/code/docs/vscode/client-libraries#setting_up_authentication)
 
@@ -201,13 +209,13 @@ Kubernetes Engine, or App Engine, no additional authentication steps are necessa
 For example:
 
 ```java
-Storage storage = StorageOptions.getDefaultInstance().getService();
+Storage storage=StorageOptions.getDefaultInstance().getService();
 ```
 
 or:
 
 ```java
-CloudTasksClient cloudTasksClient = CloudTasksClient.create();
+CloudTasksClient cloudTasksClient=CloudTasksClient.create();
 ```
 
 ### Other environments
@@ -243,21 +251,21 @@ If you already have an OAuth2 access token, you can use it to authenticate (noti
 access token will not be automatically refreshed):
 
 ```java
-Credentials credentials = GoogleCredentials.create(new AccessToken(accessToken, expirationTime));
-Storage storage = StorageOptions.newBuilder()
-    .setCredentials(credentials)
-    .build()
-    .getService();
+Credentials credentials=GoogleCredentials.create(new AccessToken(accessToken,expirationTime));
+        Storage storage=StorageOptions.newBuilder()
+        .setCredentials(credentials)
+        .build()
+        .getService();
 ```
 
 or:
 
 ```java
-Credentials credentials = GoogleCredentials.create(new AccessToken(accessToken, expirationTime));
-CloudTasksSettings cloudTasksSettings = CloudTasksSettings.newBuilder()
-    .setCredentialProvider(FixedCredentialsProvider.create(credentials))
-    .build();
-CloudTasksClient cloudTasksClient = CloudTasksClient.create(cloudTasksSettings);
+Credentials credentials=GoogleCredentials.create(new AccessToken(accessToken,expirationTime));
+        CloudTasksSettings cloudTasksSettings=CloudTasksSettings.newBuilder()
+        .setCredentialProvider(FixedCredentialsProvider.create(credentials))
+        .build();
+        CloudTasksClient cloudTasksClient=CloudTasksClient.create(cloudTasksSettings);
 ```
 
 ### Application Default Credentials
@@ -274,24 +282,28 @@ Credentials in the following locations (in order):
 
 ### Use [gsutil](https://cloud.google.com/storage/docs/gsutil/commands/config) to create credential file
 
-
 ### get/create user access key and secret
+
 1) navigate to [storage settings](https://console.cloud.google.com/storage/settings;tab=interoperability?project=vcu-virtual-assistant-bot)
-2) under "INTEROPERABILITY" tab 
+2) under "INTEROPERABILITY" tab
 3) User account HMAC -> Access keys for your user account
 
 ### [Credentials, access, security, and identity](https://support.google.com/googleapi/answer/6158857?hl=en)
 
 ## [ADC - Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials#GAC)
 
-
  ***
 
 ## [Google Identity](https://developers.google.com/identity)
+
 ## [Authorize With Service Account](https://developers.google.com/identity/protocols/oauth2/service-account)
+
 ***
+
 ## .NET
+
 ### [Authorize With Service Account .NET](https://developers.google.com/api-client-library/dotnet/guide/aaa_oauth#service-account)
+
 ### [.Net OAuth Client Libraries](https://developers.google.com/api-client-library/dotnet/guide/aaa_oauth)
 
 ***
@@ -301,6 +313,7 @@ Credentials in the following locations (in order):
 ***
 
 ## Examples
+
 - https://github.com/LindaLawton/Daimto.GoogleApis.Templates/blob/master/src/DaimtoTools.GAV4AspNetMvc.ServiceAccount/SeviceAccount.cs
 - https://github.com/LindaLawton/Google-Dotnet-Samples/blob/master/Samples/Google%20OAuth2%20API/v2/Oauth2Authentication.cs
 - https://github.com/googlearchive/google-api-dotnet-client-samples/blob/master/Tasks.SimpleOAuth2/Program.cs

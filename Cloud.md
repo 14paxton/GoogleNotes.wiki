@@ -1,10 +1,15 @@
 # [CLI](https://cloud.google.com/sdk/gcloud)
+
 # [CheatSheet](https://cloud.google.com/sdk/docs/cheatsheet)
+
 # [Properties](https://cloud.google.com/sdk/docs/properties)
+
 # [Script Commands](https://cloud.google.com/sdk/docs/scripting-gcloud)
+
 ## [Automated Scripting](https://cloud.google.com/blog/products/management-tools/scripting-with-gcloud-a-beginners-guide-to-automating-gcp-tasks)
 
 ## QUICK SCRIPTS
+
 >
 > If you want to logout from all the accounts run the following command
 
@@ -12,7 +17,7 @@
 gcloud auth revoke --all
 ```
 
->If you want to logout from a specific account then run the following command
+> If you want to logout from a specific account then run the following command
 
 ```bash
 gcloud auth revoke <your_account>
@@ -36,9 +41,7 @@ If you called gcloud auth application-default login, this stores credentials in 
 
 ```gcloud auth application-default revoke```
 
-
 ## - [List Available Cloud Components](https://cloud.google.com/sdk/gcloud/reference/components/list)
-
 
 ## [Logging](Logging.md)
 
@@ -53,27 +56,28 @@ To use any of the gcloud logging commands, you must have the serviceusage.servic
 ```
 
 [Access Control](https://cloud.google.com/logging/docs/access-control)
-| Use case                    | IAM role                          |
+| Use case | IAM role |
 | --------------------------- | --------------------------------- |
-| List logs                   | Logging/Logs Viewer               |
-| Tail logs                   | Logging/Logs Viewer               |
-| Delete logs                 | Logging/Logging Admin             |
-| Write logs                  | Logging/Logs Writer               |
-| Read logs                   | Logging/Logs Viewer               |
-| Read Data Access audit logs | Logging/Private Logs Viewer       |
-| List sinks                  | Logging/Logs Viewer               |
-| Create sinks                | Logging/Logs Configuration Writer |
-| Update sinks                | Logging/Logs Configuration Writer |
-| Delete sinks                | Logging/Logs Configuration Writer |
-| List metrics                | Logging/Logs Viewer               |
-| Create basic metrics        | Logging/Logs Configuration Writer |
-| Create advanced metrics     | Logging/Logs Configuration Writer |
-| Update metrics              | Logging/Logs Configuration Writer |
-| Delete metrics              | Logging/Logs Configuration Writer |
+| List logs | Logging/Logs Viewer |
+| Tail logs | Logging/Logs Viewer |
+| Delete logs | Logging/Logging Admin |
+| Write logs | Logging/Logs Writer |
+| Read logs | Logging/Logs Viewer |
+| Read Data Access audit logs | Logging/Private Logs Viewer |
+| List sinks | Logging/Logs Viewer |
+| Create sinks | Logging/Logs Configuration Writer |
+| Update sinks | Logging/Logs Configuration Writer |
+| Delete sinks | Logging/Logs Configuration Writer |
+| List metrics | Logging/Logs Viewer |
+| Create basic metrics | Logging/Logs Configuration Writer |
+| Create advanced metrics | Logging/Logs Configuration Writer |
+| Update metrics | Logging/Logs Configuration Writer |
+| Delete metrics | Logging/Logs Configuration Writer |
 
 ----------------------------------------------------------
 
 ## Audits
+
 As part of monitoring the health of your contact center, you’ll want to perform routine
 audits in some key areas: anything that affects efficiency, helps manage costs and the
 workforce, or helps keep customers happy.

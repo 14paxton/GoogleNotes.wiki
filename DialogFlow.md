@@ -51,7 +51,7 @@ repo for GoogleDialogFlow
     AND $sys.func.GET_FIELD($session.params, security-code) = null
 ```
 
-`$sys.func.ADD( $sys.func.TO_NUMBER( $session.params.total-questions-resolved) ,  $sys.func.TO_NUMBER(  $session.params.resolved))"`
+`$sys.func.ADD( $sys.func.TO_NUMBER( $session.params.total-questions-resolved) , $sys.func.TO_NUMBER(  $session.params.resolved))"`
 
 ## when using func in parameter value be cognizant of quotation marks, they need to be there
 
@@ -98,7 +98,7 @@ You can use a fulfillment to provide presets that set or override current parame
 You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/reference/system-functions) to preset the parameter to a dynamically generated value.
 
 | Parameter       | Value                                                                                                        |
-| --------------- | ------------------------------------------------------------------------------------------------------------ |
+|-----------------|--------------------------------------------------------------------------------------------------------------|
 | now             | `$sys.func.NOW()`                                                                                            |
 | counter         | `$sys.func.ADD($session.params.counter, 1)`                                                                  |
 | new-cost        | `$sys.func.IDENTITY($session.params.other-cost)`                                                             |
@@ -162,7 +162,8 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 {
   "queryInput": {
     "event": {
-      "event": "custom-event" // custom event to be triggered
+      "event": "custom-event"
+      // custom event to be triggered
     },
     "languageCode": "en"
   },
@@ -174,7 +175,9 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ### Set params and current page
 
-> Here’s a sample reference using [REST API](https://cloud.google.com/dialogflow/cx/docs/reference/rest) to set the [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/QueryParameters) of the [detectIntent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments.sessions/detectIntent#request-body) method request body:
+> Here’s a sample reference using [REST API](https://cloud.google.com/dialogflow/cx/docs/reference/rest) to set
+> the [QueryParameters](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/QueryParameters) of
+> the [detectIntent](https://cloud.google.com/dialogflow/cx/docs/reference/rest/v3/projects.locations.agents.environments.sessions/detectIntent#request-body) method request body:
 
 ```json
 {
@@ -337,11 +340,13 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 {
   "responseId": string,
   "queryResult": {
-    object (QueryResult)
+    object
+    (QueryResult)
   },
   "outputAudio": string,
   "outputAudioConfig": {
-    object (OutputAudioConfig)
+    object
+    (OutputAudioConfig)
   }
 }
 ```
@@ -366,14 +371,22 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
   },
   "sessionInfo": {
     "session": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/sessions/40e94b-779-70d-a9f-3e08ab3fe",
-    "parameters": { "name": "ziggy fresh" }
+    "parameters": {
+      "name": "ziggy fresh"
+    }
   },
-  "fulfillmentInfo": { "tag": "comm100-customfields" },
+  "fulfillmentInfo": {
+    "tag": "comm100-customfields"
+  },
   "messages": [
     {
       "text": {
-        "text": ["Greetings! How can I assist?"],
-        "redactedText": ["Greetings! How can I assist?"]
+        "text": [
+          "Greetings! How can I assist?"
+        ],
+        "redactedText": [
+          "Greetings! How can I assist?"
+        ]
       },
       "responseType": "HANDLER_PROMPT",
       "source": "VIRTUAL_AGENT"
@@ -419,7 +432,9 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
     "messages": [
       {
         "text": {
-          "text": ["This is a sample response."]
+          "text": [
+            "This is a sample response."
+          ]
         }
       }
     ],
@@ -448,7 +463,9 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
     "messages": [
       {
         "text": {
-          "text": ["Please select anyone"]
+          "text": [
+            "Please select anyone"
+          ]
         },
         "payload": {
           "richContent": [
@@ -516,7 +533,11 @@ You can also use [system functions](https://cloud.google.com/dialogflow/cx/docs/
 
 ##### Here are possible ways to continue/resume a conversation by passing previously collected customer data from a previous conversation into a new conversation
 
-You can create a custom implementation using a [webhook](https://cloud.google.com/dialogflow/cx/docs/concept/webhook) wherein a function will store the [parameter](https://cloud.google.com/dialogflow/cx/docs/basics#parm) and [forms](https://cloud.google.com/dialogflow/cx/docs/basics#form) you collected and use that to continue the chat from where the user left off during a conversation flow or a [session](https://cloud.google.com/dialogflow/cx/docs/concept/session). In the [webhookResponse](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse) you can set the fulfillment_response, target_page fields and session_info field to update and send back the stored parameters you collected from the previous conversation.
+You can create a custom implementation using a [webhook](https://cloud.google.com/dialogflow/cx/docs/concept/webhook) wherein a function will store
+the [parameter](https://cloud.google.com/dialogflow/cx/docs/basics#parm) and [forms](https://cloud.google.com/dialogflow/cx/docs/basics#form) you collected and use that to continue the chat from where
+the user left off during a conversation flow or a [session](https://cloud.google.com/dialogflow/cx/docs/concept/session). In
+the [webhookResponse](https://cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#webhookresponse) you can set the fulfillment_response, target_page fields and session_info
+field to update and send back the stored parameters you collected from the previous conversation.
 
 > Here’s an example of how to pass the session parameter, target page and fulfillment response from your webhook response:
 
@@ -533,7 +554,9 @@ You can create a custom implementation using a [webhook](https://cloud.google.co
   "fulfillment_response": {
     "messages": [
       {
-        "text": ["This is where you left"]
+        "text": [
+          "This is where you left"
+        ]
       }
     ]
   }
@@ -625,7 +648,8 @@ As an example, if you're using [Business Messages](https://developers.google.com
 Copied!
 Please check the Business Messages documentation for the precise JSON message.
 
-For more information on Business Messages live agent handoff formats, see [Handoff from bot to live agent](https://developers.google.com/business-communications/business-messages/guides/how-to/message/conversations/bot-live-agent-handoff?hl=en).
+For more information on Business Messages live agent handoff formats,
+see [Handoff from bot to live agent](https://developers.google.com/business-communications/business-messages/guides/how-to/message/conversations/bot-live-agent-handoff?hl=en).
 
 ---
 
@@ -643,74 +667,69 @@ For more information on Business Messages live agent handoff formats, see [Hando
 
 ```javascript
 for (let e of document.querySelectorAll("mat-option")) {
-  e.click();
+    e.click();
 }
 ```
 
 # PostMan
+
 ## Setup oauth2 DialogFlow example
 
 > Download and launch [Postman](https://www.postman.com/).
 
 **Generate an OAuth 2.0 token**
 
-1. From the GCP console (APIs & Services -> Library), ensure that the **Dialogflow API** is enabled 
+1. From the GCP console (APIs & Services -> Library), ensure that the **Dialogflow API** is enabled
 2. Create an OAuth 2.0 client ID
-    *   From the GCP console (API & Services -> OAuth consent screen)
-        *   Add “_getpostman.com_” to the Authorized domains. Click Save.
-    *   From the GCP console (API & Services -> Credentials)
-        *   Select _+Create Credentials_ -> OAuth client ID  and choose Application type ‘_Web application_’.
-            *   Name: '**getpostman**'
-            *   Authorized redirect URIs: **<code>https://www.getpostman.com/oauth2/callback</code></strong>
-    *   Copy the generated <em>Client ID</em> and <em>Client secret</em> fields for later use
+    * From the GCP console (API & Services -> OAuth consent screen)
+        * Add “_getpostman.com_” to the Authorized domains. Click Save.
+    * From the GCP console (API & Services -> Credentials)
+        * Select _+Create Credentials_ -> OAuth client ID and choose Application type ‘_Web application_’.
+            * Name: '**getpostman**'
+            * Authorized redirect URIs: **<code>https://www.getpostman.com/oauth2/callback</code></strong>
+    * Copy the generated <em>Client ID</em> and <em>Client secret</em> fields for later use
 3. From Postman, create a new Request and select the “<em>Authorization</em>” tab and choose Type "<em>OAuth 2.0</em>". Click '<em>Get New Access Token</em>'.
-    *   Fill the GET NEW ACCESS TOKEN form as follows:
-    *   Token Name: '<strong>Google OAuth getpostman</strong>'
-    *   Grant Type: '<strong>Authorization Code</strong>'
-    *   Callback URL: <strong><code>https://www.getpostman.com/oauth2/callback</code></strong>
-    *   Auth URL: <strong><code>https://accounts.google.com/o/oauth2/auth</code></strong>
-    *   Access Token URL: <strong><code>https://accounts.google.com/o/oauth2/token</code></strong>
-    *   Client ID: generated in the Step 2 (e.g., '<em>111111111111-aaaaaaaaaaa1234546789blablabl12.apps.googleusercontent.com</em>')
-    *   Client Secret: generated in the Step 2 (e.g., '<em>ABRACADABRAus1AAAAvq9R-A</em>')
-    *   Scope: <strong>https://www.googleapis.com/auth/dialogflow</strong>
-    *   State: Leave empty
-    *   Client Authentication: "<em>Send as Basic Auth header</em>"
-    *   Click '<em>Request Token</em>' and '<em>Use Token</em>'
+    * Fill the GET NEW ACCESS TOKEN form as follows:
+    * Token Name: '<strong>Google OAuth getpostman</strong>'
+    * Grant Type: '<strong>Authorization Code</strong>'
+    * Callback URL: <strong><code>https://www.getpostman.com/oauth2/callback</code></strong>
+    * Auth URL: <strong><code>https://accounts.google.com/o/oauth2/auth</code></strong>
+    * Access Token URL: <strong><code>https://accounts.google.com/o/oauth2/token</code></strong>
+    * Client ID: generated in the Step 2 (e.g., '<em>111111111111-aaaaaaaaaaa1234546789blablabl12.apps.googleusercontent.com</em>')
+    * Client Secret: generated in the Step 2 (e.g., '<em>ABRACADABRAus1AAAAvq9R-A</em>')
+    * Scope: <strong>https://www.googleapis.com/auth/dialogflow</strong>
+    * State: Leave empty
+    * Client Authentication: "<em>Send as Basic Auth header</em>"
+    * Click '<em>Request Token</em>' and '<em>Use Token</em>'
 
 <strong>Send GET request to Dialogflow API</strong>
 
-
-
-1. See the Dialogflow API Rest [reference](https://cloud.google.com/dialogflow/priv/docs/reference/rest/v2-overview) for the full list of APIs you can query. 
-2. From Postman, enter the API you want to query in the GET field.  In this example, we want to get a list of all the Intents for this Dialogflow Agent.  _Be sure to replace this Project ID ‘ai-assisted-student’ with your Project ID._
-
+1. See the Dialogflow API Rest [reference](https://cloud.google.com/dialogflow/priv/docs/reference/rest/v2-overview) for the full list of APIs you can query.
+2. From Postman, enter the API you want to query in the GET field. In this example, we want to get a list of all the Intents for this Dialogflow Agent.  _Be sure to replace this Project ID
+   ‘ai-assisted-student’ with your Project ID._
 
 ![alt_text](images/postman-get-request.png "image_tooltip")
 
-
 3. Click the “Send” button. You should see the query results in the Response Body:
-
 
 ![alt_text](images/postman-get-response.png "image_tooltip")
 
 **Send POST request to Dialogflow API**
 
-
-1. Now let’s try a POST request.  For this example, we want to use the detectIntent API by providing a query text in our request of what our intention is and the agent will “detect” our intention by matching one of our agent Intents.
-2. From the drop down, change the request type to “POST” and enter the appropriate HTTP request.   **Do not click the “Send” button just yet.**  _Be sure to replace this Project ID ‘ai-assisted-student’ with your Project ID._
-
+1. Now let’s try a POST request. For this example, we want to use the detectIntent API by providing a query text in our request of what our intention is and the agent will “detect” our intention by
+   matching one of our agent Intents.
+2. From the drop down, change the request type to “POST” and enter the appropriate HTTP request.   **Do not click the “Send” button just yet.**  _Be sure to replace this Project ID
+   ‘ai-assisted-student’ with your Project ID._
 
 ![alt_text](images/postman-post-request.png "image_tooltip")
-
 
 3. Now we want to include a JSON payload with our query text as input_._  Under the POST field, select “Body->raw->Text” and from the drop down, choose “JSON”.
 4. Enter the appropriate JSON payload details from the Dialogflow API documentation (see this [example](https://cloud.google.com/dialogflow/es/docs/reference/rest/v2/QueryInput)).
 
-
 ![alt_text](images/postman-post-body.png "image_tooltip")
 
-
-5. Now click the “Send” button.  In the response body, you should see that your query input (in this example, “is the cafe open”), is matched with the appropriate Intent and the fulfillment text response provides our agent answer to the question.
+5. Now click the “Send” button. In the response body, you should see that your query input (in this example, “is the cafe open”), is matched with the appropriate Intent and the fulfillment text
+   response provides our agent answer to the question.
 
 ![alt_text](images/postman-post-response.png "image_tooltip")
 
@@ -722,4 +741,4 @@ for (let e of document.querySelectorAll("mat-option")) {
 - [Console/Shell in Browser](https://shell.cloud.google.com/?hl=en_US&fromcloudshell=true&show=terminal)
 - [Customizable chat Dialog and Facebook integration](https://cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger#suggestion_chip_response_type?utm_source=codelabs&utm_medium=et&utm_campaign=CDR_lee_aiml_leedialogflowlabs_cx_&utm_content=-)
 - [internationalization (I18N)](https://cloud.google.com/dialogflow/cx/docs/concept/agent-multilingual)
-  - [Language References](https://cloud.google.com/dialogflow/cx/docs/reference/language)
+    - [Language References](https://cloud.google.com/dialogflow/cx/docs/reference/language)
